@@ -541,7 +541,6 @@ summary{
   </div>
 
   <!-- WEINKARTE -->
-
   <div id="sectionWein" class="menu-section">
     <label for="urlWein">Link della pagina contenente i vini</label>
     <input id="urlWein" type="url" value="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7">
@@ -780,45 +779,30 @@ function parseEmpfehlungskarte(text){
   return dishes;
 }
 
+
 /* PARSER WEINKARTE */
-
 function parseWeinkarte(text){
-  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
-  const wines = [];
-  let insideDrinks = false;
-
+  const lines=text.split("\n").map(x=>x.trim()).filter(Boolean);
+  const wines=[];
+  const categories=["rotwein","rotweine","weisswein","weissweine","weißwein","weißweine","roséwein","roséweine","rosewein","roseweine","schaumwein","schaumweine","prosecco","champagner"];
+  const stops=["mittagstisch","empfehlungen","vorspeisen","hauptgerichte","getränke","getraenke","desserts","kontaktieren sie uns","wir freuen uns auf sie","datenschutz","impressum"];
+  let inside=false,currentCategory="";
   for(let i=0;i<lines.length;i++){
-    const line = lines[i];
-    const lineLow = line.toLowerCase();
-
-    if(lineLow === "getränke" || lineLow === "getraenke"){
-      insideDrinks = true;
-      continue;
-    }
-
-    if(insideDrinks && CATEGORIES.includes(lineLow) && lineLow !== "getränke"){
-      break;
-    }
-
-    if(!insideDrinks) continue;
-
-    const priceVal = extractCleanPrice(line);
-
-    if(priceVal){
-      const name = i > 0 ? lines[i-1] : "Wein";
-      let desc = "";
-
-      if(i+1 < lines.length){
-        const nextLine = lines[i+1];
-        if(!extractCleanPrice(nextLine) && !CATEGORIES.includes(nextLine.toLowerCase())){
-          desc = nextLine;
-        }
-      }
-
-      wines.push({category:"Weine",name:name,price:priceVal,desc:desc});
-    }
+    const low=lines[i].toLowerCase();
+    if(low==="weinkarte"){inside=true;continue;}
+    if(categories.includes(low)){inside=true;currentCategory=lines[i];continue;}
+    if(!inside)continue;
+    if(stops.includes(low))break;
+    const price=extractCleanPrice(lines[i]);
+    if(!price)continue;
+    let name=i>=2?lines[i-2]:(lines[i-1]||"");
+    let desc=i>=2?lines[i-1]:"";
+    const d=desc.toLowerCase();
+    const isDesc=d.includes("flasche")||d.includes("glas")||d.includes("0,75")||d.includes("0.75")||d.includes("0,2")||d.includes("0.2")||desc.includes(" - ");
+    if(!isDesc){name=lines[i-1]||name;desc="";}
+    if(!name||categories.includes(name.toLowerCase())||name.toLowerCase()==="weinkarte"||name.toLowerCase().includes("wein empfehlung"))continue;
+    wines.push({category:currentCategory||"Weine",name:name,price:price,desc:desc});
   }
-
   return wines;
 }
 
@@ -900,22 +884,12 @@ if(typeof document !== "undefined"){
     status("");
   };
 
-  $("tabWein").onclick = () => {
-    selectedMenuType = "wein";
 
-    $("tabWein").classList.add("active");
-    $("tabMittag").classList.remove("active");
-    $("tabEmpf").classList.remove("active");
-
-    $("sectionWein").classList.add("active");
-    $("sectionMittag").classList.remove("active");
-    $("sectionEmpf").classList.remove("active");
-
-    $("mainHeaderTitle").textContent = "Weinkarte";
-    $("sheetTitle").textContent = "Weinkarte";
-    $("sheetSubtitle").textContent = "VINI ITALIANI";
-
-    status("");
+  $("tabWein").onclick=()=>{
+    selectedMenuType="wein";
+    $("tabWein").classList.add("active");$("tabMittag").classList.remove("active");$("tabEmpf").classList.remove("active");
+    $("sectionWein").classList.add("active");$("sectionMittag").classList.remove("active");$("sectionEmpf").classList.remove("active");
+    $("mainHeaderTitle").textContent="Weinkarte";$("sheetTitle").textContent="Weinkarte";$("sheetSubtitle").textContent="VINI ITALIANI";status("");
   };
 
   /* VISUALIZZAZIONE MITTAGSTISCH */
@@ -1041,13 +1015,10 @@ if(typeof document !== "undefined"){
     $("sheet").scrollIntoView({behavior:"smooth"});
   }
 
-  /* VISUALIZZAZIONE WEINKARTE */
 
+  /* VISUALIZZAZIONE WEINKARTE */
   function renderWeinkarte(wines){
-    renderEmpfehlung(wines);
-    $("sheetTitle").textContent = "Weinkarte";
-    $("sheetSubtitle").textContent = "VINI ITALIANI";
-    status("Generata Weinkarte con " + wines.length + " vini.");
+    renderEmpfehlung(wines);$("sheetTitle").textContent="Weinkarte";$("sheetSubtitle").textContent="VINI ITALIANI";status("Generata Weinkarte con "+wines.length+" vini.");
   }
 
   /* LETTURA SITO MITTAGSTISCH */
@@ -1114,30 +1085,17 @@ if(typeof document !== "undefined"){
     }
   };
 
+
   /* LETTURA SITO WEINKARTE */
-
-  $("goWein").onclick = async () => {
-    status("Lettura dei dati Weinkarte...");
-
+  $("goWein").onclick=async()=>{
+    status("Lettura della Weinkarte...");
     try{
-      const targetUrl = $("urlWein").value.trim();
-      const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl));
-      const j = await r.json();
-
-      if(j.error) throw new Error(j.error);
-
-      const wines = parseWeinkarte(j.text);
-
-      if(!wines.length){
-        status("Nessun vino trovato nella categoria Getränke.",true);
-        return;
-      }
-
-      renderWeinkarte(wines);
-
-    }catch(e){
-      status("Errore: " + e.message,true);
-    }
+      const targetUrl=$("urlWein").value.trim();
+      const r=await fetch("/api/menu?section=wein&url="+encodeURIComponent(targetUrl)+"&t="+Date.now(),{cache:"no-store"});
+      if(!r.ok)throw new Error("Errore server "+r.status);
+      const j=await r.json();if(j.error)throw new Error(j.error);
+      const wines=parseWeinkarte(j.text);if(!wines.length){status("Nessun vino trovato nella vera sezione Weinkarte.",true);return;}renderWeinkarte(wines);
+    }catch(e){status("Errore Weinkarte: "+e.message,true);}
   };
 
   /* TESTO INCOLLATO MANUALMENTE */
@@ -1159,17 +1117,8 @@ if(typeof document !== "undefined"){
 
       renderMittag(day,dishes);
 
-    }else if(selectedMenuType === "wein"){
-
-      const wines = parseWeinkarte(pasteContent);
-
-      if(!wines.length){
-        status("Nessun vino trovato nella categoria Getränke.",true);
-        return;
-      }
-
-      renderWeinkarte(wines);
-
+    }else if(selectedMenuType==="wein"){
+      const wines=parseWeinkarte(pasteContent);if(!wines.length){status("Nessun vino trovato nel testo.",true);return;}renderWeinkarte(wines);
     }else{
 
       const dishes = parseEmpfehlungskarte(pasteContent);
@@ -1244,11 +1193,7 @@ if(typeof document !== "undefined"){
 
       canvas.toBlob(async blob => {
 
-        const titleName = selectedMenuType === "mittag"
-          ? "Mittagstisch"
-          : selectedMenuType === "wein"
-            ? "Weinkarte"
-            : "Empfehlungskarte";
+        const titleName = selectedMenuType === "mittag" ? "Mittagstisch" : selectedMenuType === "wein" ? "Weinkarte" : "Empfehlungskarte";
 
         await saveFile(
           blob,
