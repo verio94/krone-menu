@@ -142,6 +142,7 @@ summary{
   display:flex;
   gap:10px;
   margin-bottom:15px;
+  flex-wrap:wrap;
 }
 
 .tab-btn{
@@ -154,6 +155,7 @@ summary{
   cursor:pointer;
   transition:all .2s;
   font-size:15px;
+  min-width:145px;
 }
 
 .tab-btn.active{
@@ -505,12 +507,14 @@ summary{
   <div class="tab-container">
     <button class="tab-btn active" id="tabMittag">1. Mittagstisch</button>
     <button class="tab-btn" id="tabEmpf">2. Empfehlungskarte</button>
+    <button class="tab-btn" id="tabWein">3. Weinkarte</button>
   </div>
 
   <div class="quick-links">
     <p>🔗 Link Rapidi al tuo Sito:</p>
     <a href="https://trattoria-pizzeria-krone.de/home#a9be7e1c-5c87-4fd2-88f6-b17fd602523c" target="_blank">Apri Mittagstisch</a>
     <a href="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7" target="_blank">Apri Empfehlungskarte</a>
+    <a href="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7" target="_blank">Apri Weinkarte</a>
   </div>
 
   <!-- MITTAGSTISCH -->
@@ -534,6 +538,14 @@ summary{
     <input id="urlEmpf" type="url" value="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7">
 
     <button class="main" id="goEmpf">Crea Menù Empfehlungskarte</button>
+  </div>
+
+  <!-- WEINKARTE -->
+
+  <div id="sectionWein" class="menu-section">
+    <label for="urlWein">Link della pagina contenente i vini</label>
+    <input id="urlWein" type="url" value="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7">
+    <button class="main" id="goWein">Crea Weinkarte</button>
   </div>
 
   <div id="status"></div>
@@ -768,6 +780,48 @@ function parseEmpfehlungskarte(text){
   return dishes;
 }
 
+/* PARSER WEINKARTE */
+
+function parseWeinkarte(text){
+  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  const wines = [];
+  let insideDrinks = false;
+
+  for(let i=0;i<lines.length;i++){
+    const line = lines[i];
+    const lineLow = line.toLowerCase();
+
+    if(lineLow === "getränke" || lineLow === "getraenke"){
+      insideDrinks = true;
+      continue;
+    }
+
+    if(insideDrinks && CATEGORIES.includes(lineLow) && lineLow !== "getränke"){
+      break;
+    }
+
+    if(!insideDrinks) continue;
+
+    const priceVal = extractCleanPrice(line);
+
+    if(priceVal){
+      const name = i > 0 ? lines[i-1] : "Wein";
+      let desc = "";
+
+      if(i+1 < lines.length){
+        const nextLine = lines[i+1];
+        if(!extractCleanPrice(nextLine) && !CATEGORIES.includes(nextLine.toLowerCase())){
+          desc = nextLine;
+        }
+      }
+
+      wines.push({category:"Weine",name:name,price:priceVal,desc:desc});
+    }
+  }
+
+  return wines;
+}
+
 /* INIZIALIZZAZIONE */
 
 if(typeof document !== "undefined"){
@@ -814,9 +868,11 @@ if(typeof document !== "undefined"){
 
     $("tabMittag").classList.add("active");
     $("tabEmpf").classList.remove("active");
+    $("tabWein").classList.remove("active");
 
     $("sectionMittag").classList.add("active");
     $("sectionEmpf").classList.remove("active");
+    $("sectionWein").classList.remove("active");
 
     $("mainHeaderTitle").textContent = "Mittagstisch";
     $("sheetTitle").textContent = "Mittagstisch";
@@ -831,13 +887,33 @@ if(typeof document !== "undefined"){
 
     $("tabEmpf").classList.add("active");
     $("tabMittag").classList.remove("active");
+    $("tabWein").classList.remove("active");
 
     $("sectionEmpf").classList.add("active");
     $("sectionMittag").classList.remove("active");
+    $("sectionWein").classList.remove("active");
 
     $("mainHeaderTitle").textContent = "Empfehlungskarte";
     $("sheetTitle").textContent = "Empfehlungskarte";
     $("sheetSubtitle").textContent = "";
+
+    status("");
+  };
+
+  $("tabWein").onclick = () => {
+    selectedMenuType = "wein";
+
+    $("tabWein").classList.add("active");
+    $("tabMittag").classList.remove("active");
+    $("tabEmpf").classList.remove("active");
+
+    $("sectionWein").classList.add("active");
+    $("sectionMittag").classList.remove("active");
+    $("sectionEmpf").classList.remove("active");
+
+    $("mainHeaderTitle").textContent = "Weinkarte";
+    $("sheetTitle").textContent = "Weinkarte";
+    $("sheetSubtitle").textContent = "VINI ITALIANI";
 
     status("");
   };
@@ -965,6 +1041,15 @@ if(typeof document !== "undefined"){
     $("sheet").scrollIntoView({behavior:"smooth"});
   }
 
+  /* VISUALIZZAZIONE WEINKARTE */
+
+  function renderWeinkarte(wines){
+    renderEmpfehlung(wines);
+    $("sheetTitle").textContent = "Weinkarte";
+    $("sheetSubtitle").textContent = "VINI ITALIANI";
+    status("Generata Weinkarte con " + wines.length + " vini.");
+  }
+
   /* LETTURA SITO MITTAGSTISCH */
 
   $("goMittag").onclick = async () => {
@@ -1029,6 +1114,32 @@ if(typeof document !== "undefined"){
     }
   };
 
+  /* LETTURA SITO WEINKARTE */
+
+  $("goWein").onclick = async () => {
+    status("Lettura dei dati Weinkarte...");
+
+    try{
+      const targetUrl = $("urlWein").value.trim();
+      const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl));
+      const j = await r.json();
+
+      if(j.error) throw new Error(j.error);
+
+      const wines = parseWeinkarte(j.text);
+
+      if(!wines.length){
+        status("Nessun vino trovato nella categoria Getränke.",true);
+        return;
+      }
+
+      renderWeinkarte(wines);
+
+    }catch(e){
+      status("Errore: " + e.message,true);
+    }
+  };
+
   /* TESTO INCOLLATO MANUALMENTE */
 
   $("usePaste").onclick = () => {
@@ -1047,6 +1158,17 @@ if(typeof document !== "undefined"){
       }
 
       renderMittag(day,dishes);
+
+    }else if(selectedMenuType === "wein"){
+
+      const wines = parseWeinkarte(pasteContent);
+
+      if(!wines.length){
+        status("Nessun vino trovato nella categoria Getränke.",true);
+        return;
+      }
+
+      renderWeinkarte(wines);
 
     }else{
 
@@ -1124,7 +1246,9 @@ if(typeof document !== "undefined"){
 
         const titleName = selectedMenuType === "mittag"
           ? "Mittagstisch"
-          : "Empfehlungskarte";
+          : selectedMenuType === "wein"
+            ? "Weinkarte"
+            : "Empfehlungskarte";
 
         await saveFile(
           blob,
@@ -1161,8 +1285,9 @@ if(typeof document !== "undefined"){
       const SHEET_H = Math.round(SHEET_W * a4Height / a4Width);
 
       const isMittag = selectedMenuType === "mittag";
-      const titleText = isMittag ? "Mittagstisch" : "Empfehlungskarte";
-      const subtitleText = isMittag ? "TAGESGERICHTE" : "";
+      const isWein = selectedMenuType === "wein";
+      const titleText = isMittag ? "Mittagstisch" : (isWein ? "Weinkarte" : "Empfehlungskarte");
+      const subtitleText = isMittag ? "TAGESGERICHTE" : (isWein ? "VINI ITALIANI" : "");
       const dayText = $("sheetDay").textContent;
 
       const elements = Array.from($("dishes").children);
