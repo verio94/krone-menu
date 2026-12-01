@@ -545,6 +545,10 @@ summary{
     <label for="urlWein">Link della pagina contenente i vini</label>
     <input id="urlWein" type="url" value="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7">
     <button class="main" id="goWein">Crea Weinkarte</button>
+    <p style="font-size:13px;margin:10px 0 0">
+      Se la lettura automatica non trova la carta vini, apri il sito e copia il testo da Rotwein in poi.
+    </p>
+    <button class="alt" id="pasteWine" type="button" style="margin-top:8px">Incolla la carta vini</button>
   </div>
 
   <div id="status"></div>
@@ -782,28 +786,60 @@ function parseEmpfehlungskarte(text){
 
 /* PARSER WEINKARTE */
 function parseWeinkarte(text){
-  const lines=text.split("\n").map(x=>x.trim()).filter(Boolean);
-  const wines=[];
-  const categories=["rotwein","rotweine","weisswein","weissweine","weißwein","weißweine","roséwein","roséweine","rosewein","roseweine","schaumwein","schaumweine","prosecco","champagner"];
-  const stops=["mittagstisch","empfehlungen","vorspeisen","hauptgerichte","getränke","getraenke","desserts","kontaktieren sie uns","wir freuen uns auf sie","datenschutz","impressum"];
-  let inside=false,currentCategory="";
-  for(let i=0;i<lines.length;i++){
-    const low=lines[i].toLowerCase();
-    if(low==="weinkarte"){inside=true;continue;}
-    if(categories.includes(low)){inside=true;currentCategory=lines[i];continue;}
-    if(!inside)continue;
-    if(stops.includes(low))break;
-    const price=extractCleanPrice(lines[i]);
-    if(!price)continue;
-    let name=i>=2?lines[i-2]:(lines[i-1]||"");
-    let desc=i>=2?lines[i-1]:"";
-    const d=desc.toLowerCase();
-    const isDesc=d.includes("flasche")||d.includes("glas")||d.includes("0,75")||d.includes("0.75")||d.includes("0,2")||d.includes("0.2")||desc.includes(" - ");
-    if(!isDesc){name=lines[i-1]||name;desc="";}
-    if(!name||categories.includes(name.toLowerCase())||name.toLowerCase()==="weinkarte"||name.toLowerCase().includes("wein empfehlung"))continue;
-    wines.push({category:currentCategory||"Weine",name:name,price:price,desc:desc});
+  const lines = String(text || "").split(/\r?\n/)
+    .map(line => line.replace(/\u00a0/g, " ").trim()).filter(Boolean);
+  const key = line => line.toLowerCase().replace(/ß/g, "ss")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ").replace(/:$/, "").trim();
+  const categories = /^(?:rotwein(?:e)?|weisswein(?:e)?|rose(?:wein(?:e)?|s)?|schaumwein(?:e)?|perlwein(?:e)?|offene weine|flaschenweine|prosecco|champagner|spumante|sekt)$/;
+  const stops = /^(?:mittagstisch|empfehlungen|empfehlungskarte|vorspeisen|hauptgerichte|getranke|getraenke|desserts?|kontakt(?:ieren sie uns)?|offnungszeiten|impressum|datenschutz|copyright\b.*)$/;
+  const priceAtEnd = /^(.+?)\s+(?:(?:€\s*)?(\d{1,3}[.,]\d{1,2})(?:\s*(?:€|EUR))?|(\d{1,3})\s*(?:€|EUR))$/i;
+  const looksLikeDesc = line => /\b(?:flasche[n]?|glas|cl|ml)\b|\d[.,]\d+\s*l\b|\s[-–—]\s/i.test(line);
+  const chunks = [];
+  let wines = [], category = "", pending = [], last = null;
+
+  function endChunk(){
+    if(wines.length) chunks.push(wines);
+    wines = []; category = ""; pending = []; last = null;
   }
-  return wines;
+
+  for(const line of lines){
+    const normalized = key(line);
+    if(normalized === "weinkarte" || stops.test(normalized)){
+      endChunk();
+      continue;
+    }
+    if(categories.test(normalized)){
+      category = line.replace(/:$/, ""); pending = []; last = null;
+      continue;
+    }
+    if(!category) continue;
+
+    const standalone = line.match(PRICE_REGEX);
+    const inline = standalone ? null : line.match(priceAtEnd);
+    if(!standalone && !inline){
+      if(last && !pending.length && looksLikeDesc(line)){
+        last.desc = [last.desc, line].filter(Boolean).join(" · ");
+      }else{
+        pending.push(line);
+        last = null;
+      }
+      continue;
+    }
+
+    const fields = pending.slice();
+    if(inline) fields.push(inline[1].trim());
+    pending = [];
+    last = null;
+    if(!fields.length) continue;
+    const name = fields.shift();
+    if(/\bempfehlung(?:en)?\b/i.test(name) || !/[\p{L}]/u.test(name)) continue;
+    const price = formatPrice(standalone ? standalone[1] : inline[2] || inline[3]);
+    last = {category, name, desc:fields.join(" · "), price};
+    wines.push(last);
+  }
+  endChunk();
+  return chunks.sort((a,b) => b.length-a.length)[0] || [];
 }
 
 /* INIZIALIZZAZIONE */
@@ -844,10 +880,15 @@ if(typeof document !== "undefined"){
     $("status").className = err ? "err" : "";
   };
 
+  function hideWineTransitionPreview(){
+    ["sheet", "actions", "hint"].forEach(id => { $(id).style.display = "none"; });
+  }
+
   /* CAMBIO TAB */
 
   $("tabMittag").onclick = () => {
 
+    if(selectedMenuType === "wein") hideWineTransitionPreview();
     selectedMenuType = "mittag";
 
     $("tabMittag").classList.add("active");
@@ -867,6 +908,7 @@ if(typeof document !== "undefined"){
 
   $("tabEmpf").onclick = () => {
 
+    if(selectedMenuType === "wein") hideWineTransitionPreview();
     selectedMenuType = "empfehlung";
 
     $("tabEmpf").classList.add("active");
@@ -886,6 +928,7 @@ if(typeof document !== "undefined"){
 
 
   $("tabWein").onclick=()=>{
+    if(selectedMenuType !== "wein") hideWineTransitionPreview();
     selectedMenuType="wein";
     $("tabWein").classList.add("active");$("tabMittag").classList.remove("active");$("tabEmpf").classList.remove("active");
     $("sectionWein").classList.add("active");$("sectionMittag").classList.remove("active");$("sectionEmpf").classList.remove("active");
@@ -1018,7 +1061,16 @@ if(typeof document !== "undefined"){
 
   /* VISUALIZZAZIONE WEINKARTE */
   function renderWeinkarte(wines){
-    renderEmpfehlung(wines);$("sheetTitle").textContent="Weinkarte";$("sheetSubtitle").textContent="VINI ITALIANI";status("Generata Weinkarte con "+wines.length+" vini.");
+    // The existing card renderer uses innerHTML for names, prices and descriptions.
+    const escape = value => String(value).replace(/[&<>"']/g, ch => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[ch]);
+    renderEmpfehlung(wines.map(wine => ({
+      ...wine, name:escape(wine.name), price:escape(wine.price), desc:escape(wine.desc)
+    })));
+    $("sheetTitle").textContent = "Weinkarte";
+    $("sheetSubtitle").textContent = "VINI ITALIANI";
+    status("Generata Weinkarte: " + wines.length + " voci, calici e bottiglie inclusi.");
   }
 
   /* LETTURA SITO MITTAGSTISCH */
@@ -1087,15 +1139,42 @@ if(typeof document !== "undefined"){
 
 
   /* LETTURA SITO WEINKARTE */
-  $("goWein").onclick=async()=>{
+  function showWinePaste(message){
+    $("manualPasteDetails").open = true;
+    status(message, true);
+    $("paste").focus();
+  }
+
+  $("pasteWine").onclick = async () => {
+    if(selectedMenuType !== "wein") return;
+    $("manualPasteDetails").open = true;
+    try{
+      const text = await navigator.clipboard.readText();
+      if(selectedMenuType !== "wein") return;
+      const wines = parseWeinkarte(text);
+      if(wines.length){ $("paste").value = text; renderWeinkarte(wines); return; }
+    }catch(e){ /* Use the standard paste field if clipboard access is blocked. */ }
+    if(selectedMenuType === "wein") showWinePaste("Copia dal sito la carta da Rotwein in poi, incollala qui e premi Usa il testo incollato.");
+  };
+
+  $("goWein").onclick = async () => {
     status("Lettura della Weinkarte...");
     try{
-      const targetUrl=$("urlWein").value.trim();
-      const r=await fetch("/api/menu?section=wein&url="+encodeURIComponent(targetUrl)+"&t="+Date.now(),{cache:"no-store"});
-      if(!r.ok)throw new Error("Errore server "+r.status);
-      const j=await r.json();if(j.error)throw new Error(j.error);
-      const wines=parseWeinkarte(j.text);if(!wines.length){status("Nessun vino trovato nella vera sezione Weinkarte.",true);return;}renderWeinkarte(wines);
-    }catch(e){status("Errore Weinkarte: "+e.message,true);}
+      const targetUrl = $("urlWein").value.trim();
+      const url = new URL(targetUrl);
+      if(url.protocol !== "https:" || !["trattoria-pizzeria-krone.de", "www.trattoria-pizzeria-krone.de"].includes(url.hostname)){
+        throw new Error("Inserisci un link HTTPS del sito Krone.");
+      }
+      const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl), {cache:"no-store"});
+      const j = await r.json();
+      if(!r.ok || j.error) throw new Error(j.error || ("Errore server " + r.status));
+      if(selectedMenuType !== "wein") return;
+      const wines = parseWeinkarte(j.text);
+      if(wines.length){ renderWeinkarte(wines); return; }
+      showWinePaste("L’API non restituisce la carta vini. Apri Weinkarte, copia il testo da Rotwein in poi e incollalo qui.");
+    }catch(e){
+      if(selectedMenuType === "wein") showWinePaste("Lettura automatica non disponibile. Copia la carta vini dal sito e incollala qui.");
+    }
   };
 
   /* TESTO INCOLLATO MANUALMENTE */
@@ -1118,7 +1197,12 @@ if(typeof document !== "undefined"){
       renderMittag(day,dishes);
 
     }else if(selectedMenuType==="wein"){
-      const wines=parseWeinkarte(pasteContent);if(!wines.length){status("Nessun vino trovato nel testo.",true);return;}renderWeinkarte(wines);
+      const wines = parseWeinkarte(pasteContent);
+      if(!wines.length){
+        showWinePaste("Nel testo non trovo la carta vini. Includi un’intestazione come Rotwein o Weisswein e le righe con i prezzi.");
+        return;
+      }
+      renderWeinkarte(wines);
     }else{
 
       const dishes = parseEmpfehlungskarte(pasteContent);
