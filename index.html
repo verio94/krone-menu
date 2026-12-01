@@ -785,8 +785,27 @@ function parseEmpfehlungskarte(text){
 
 
 /* PARSER WEINKARTE */
+function decodeWineText(text){
+  // Decode only character references, without parsing the wine text as markup.
+  const named = {apos:"'", rsquo:"’", lsquo:"‘", quot:'"', amp:"&",
+    nbsp:" ", ldquo:"“", rdquo:"”", euro:"€", lt:"<", gt:">"};
+  let value = String(text || "");
+  for(let pass = 0; pass < 3; pass++){
+    const decoded = value.replace(/&(#x[\da-f]+|#\d+|[a-z][a-z\d]*);/gi, (whole, entity) => {
+      if(entity[0] !== "#") return Object.hasOwn(named, entity.toLowerCase()) ? named[entity.toLowerCase()] : whole;
+      const hex = entity[1].toLowerCase() === "x";
+      const n = parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10);
+      if(n < 32 || (n >= 127 && n < 160) || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) return whole;
+      return String.fromCodePoint(n);
+    });
+    if(decoded === value) break;
+    value = decoded;
+  }
+  return value;
+}
+
 function parseWeinkarte(text){
-  const lines = String(text || "").split(/\r?\n/)
+  const lines = decodeWineText(text).split(/\r?\n/)
     .map(line => line.replace(/\u00a0/g, " ").trim()).filter(Boolean);
   const key = line => line.toLowerCase().replace(/ß/g, "ss")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -1294,6 +1313,45 @@ if(typeof document !== "undefined"){
     }
   };
 
+  /* ADATTAMENTO A4: solo Weinkarte */
+  function fitWinePdf(sheet, inner, wrap, sheetHeight){
+    sheet.style.height = sheetHeight + "px";
+    sheet.style.minHeight = sheetHeight + "px";
+    inner.style.position = "relative";
+    wrap.style.display = "flow-root";
+    wrap.style.height = "auto";
+    const css = getComputedStyle(inner);
+    const left = parseFloat(css.paddingLeft);
+    const right = parseFloat(css.paddingRight);
+    const top = parseFloat(css.paddingTop);
+    const bottom = parseFloat(css.paddingBottom);
+    const width = inner.clientWidth - left - right;
+    const height = inner.clientHeight - top - bottom - 2;
+    if(width <= 0 || height <= 0) throw new Error("Spazio insufficiente per la carta vini A4.");
+
+    // Reserve the logo, footer and margins in the normal flow. Scale only the menu.
+    wrap.style.position = "absolute";
+    wrap.style.left = left + "px";
+    wrap.style.top = top + "px";
+    wrap.style.transformOrigin = "top left";
+    wrap.style.transform = "none";
+    const fits = scale => {
+      wrap.style.width = (width / scale) + "px";
+      return Math.max(wrap.scrollHeight, wrap.offsetHeight) * scale <= height;
+    };
+    let low = 0.05;
+    let high = 2.2;
+    if(!fits(low)) throw new Error("La carta vini è troppo lunga per una singola pagina A4.");
+    if(fits(high)) low = high;
+    else for(let i = 0; i < 18; i++){
+      const middle = (low + high) / 2;
+      if(fits(middle)) low = middle;
+      else high = middle;
+    }
+    wrap.style.width = (width / low) + "px";
+    wrap.style.transform = "scale(" + low + ")";
+  }
+
   /* ESPORTAZIONE PDF */
 
   $("pdf").onclick = async () => {
@@ -1408,7 +1466,12 @@ if(typeof document !== "undefined"){
 
         await new Promise(resolve => requestAnimationFrame(resolve));
 
-        if(!isMittag){
+        if(isWein){
+          const logo = cloneSheet.querySelector(".topband img");
+          if(logo && logo.decode) await logo.decode().catch(() => {});
+          fitWinePdf(cloneSheet, innerClone, wrap, SHEET_H);
+
+        }else if(!isMittag){
 
           // EMPFEHLUNGSKARTE: il contenuto occupa tutto lo spazio tra la banda del logo
           // e la bandiera, in larghezza e in altezza. Si ingrandisce se c'è spazio,
