@@ -16,180 +16,180 @@
 
 <style>
 :root{
-  --g:#073334;
-  --o:#C9A227;
-  --darkgold:#80600C;
-  --gband:rgba(7,51,52,0.12);
+ --g:#073334;
+ --o:#C9A227;
+ --darkgold:#80600C;
+ --gband:rgba(7,51,52,0.12);
 }
 
 *{box-sizing:border-box}
 
 html{
-  background:#f4f1e8;
-  color-scheme:light;
+ background:#f4f1e8;
+ color-scheme:light;
 }
 
 body{
-  margin:0;
-  font-family:'Quicksand',system-ui,sans-serif;
-  color:#1a1a1a;
-  background:#f4f1e8;
+ margin:0;
+ font-family:'Quicksand',system-ui,sans-serif;
+ color:#1a1a1a;
+ background:#f4f1e8;
 }
 
 header{
-  background:var(--g);
-  color:#fff;
-  padding:18px 16px;
-  text-align:center;
-  border-bottom:1px solid var(--g);
+ background:var(--g);
+ color:#fff;
+ padding:18px 16px;
+ text-align:center;
+ border-bottom:1px solid var(--g);
 }
 
 header b{
-  color:var(--o);
-  letter-spacing:.2em;
-  font-size:13px;
+ color:var(--o);
+ letter-spacing:.2em;
+ font-size:13px;
 }
 
 header h1{
-  margin:4px 0 0;
-  font-weight:500;
-  font-size:26px;
-  color:#fff;
+ margin:4px 0 0;
+ font-weight:500;
+ font-size:26px;
+ color:#fff;
 }
 
 main{
-  max-width:640px;
-  margin:0 auto;
-  padding:20px 14px;
+ max-width:640px;
+ margin:0 auto;
+ padding:20px 14px;
 }
 
 label{
-  display:block;
-  font-weight:700;
-  color:var(--g);
-  margin:12px 0 4px;
-  font-size:14px;
+ display:block;
+ font-weight:700;
+ color:var(--g);
+ margin:12px 0 4px;
+ font-size:14px;
 }
 
 input,select,textarea{
-  width:100%;
-  font:inherit;
-  padding:12px;
-  border:1px solid #cfc9b6;
-  border-radius:10px;
-  background:#fff;
-  color:#1a1a1a;
+ width:100%;
+ font:inherit;
+ padding:12px;
+ border:1px solid #cfc9b6;
+ border-radius:10px;
+ background:#fff;
+ color:#1a1a1a;
 }
 
 button{
-  font:inherit;
-  font-weight:700;
-  border:0;
-  border-radius:12px;
-  padding:14px 16px;
-  cursor:pointer;
+ font:inherit;
+ font-weight:700;
+ border:0;
+ border-radius:12px;
+ padding:14px 16px;
+ cursor:pointer;
 }
 
 .main{
-  background:var(--g);
-  color:#fff;
-  border:1px solid var(--g);
-  width:100%;
-  margin-top:14px;
-  font-size:17px;
+ background:var(--g);
+ color:#fff;
+ border:1px solid var(--g);
+ width:100%;
+ margin-top:14px;
+ font-size:17px;
 }
 
 .main:hover{
-  background:rgba(7,51,52,.9);
+ background:rgba(7,51,52,.9);
 }
 
 .alt{
-  background:var(--o);
-  color:#1a1a1a;
+ background:var(--o);
+ color:#1a1a1a;
 }
 
 .row{
-  display:flex;
-  gap:10px;
-  margin-top:12px;
+ display:flex;
+ gap:10px;
+ margin-top:12px;
 }
 
 .row button{flex:1}
 
 #status{
-  margin:12px 0;
-  color:#444;
-  font-size:14px;
-  white-space:pre-wrap;
+ margin:12px 0;
+ color:#444;
+ font-size:14px;
+ white-space:pre-wrap;
 }
 
 #status.err{color:#a02020}
 
 details{
-  margin-top:16px;
-  background:#fff;
-  border-radius:10px;
-  padding:10px 12px;
-  border:1px solid #cfc9b6;
+ margin-top:16px;
+ background:#fff;
+ border-radius:10px;
+ padding:10px 12px;
+ border:1px solid #cfc9b6;
 }
 
 summary{
-  font-weight:700;
-  color:var(--g);
+ font-weight:700;
+ color:var(--g);
 }
 
 .tab-container{
-  display:flex;
-  gap:10px;
-  margin-bottom:15px;
-  flex-wrap:wrap;
+ display:flex;
+ gap:10px;
+ margin-bottom:15px;
+ flex-wrap:wrap;
 }
 
 .tab-btn{
-  flex:1;
-  background:#fff;
-  border:2px solid var(--g);
-  color:var(--g);
-  border-radius:10px;
-  padding:12px;
-  cursor:pointer;
-  transition:all .2s;
-  font-size:15px;
-  min-width:145px;
+ flex:1;
+ background:#fff;
+ border:2px solid var(--g);
+ color:var(--g);
+ border-radius:10px;
+ padding:12px;
+ cursor:pointer;
+ transition:all .2s;
+ font-size:15px;
+ min-width:145px;
 }
 
 .tab-btn.active{
-  background:var(--g);
-  color:#fff;
+ background:var(--g);
+ color:#fff;
 }
 
 .menu-section{display:none}
 .menu-section.active{display:block}
 
 .quick-links{
-  margin:10px 0;
-  background:#fff;
-  border-radius:10px;
-  padding:12px;
-  border:1px solid #cfc9b6;
+ margin:10px 0;
+ background:#fff;
+ border-radius:10px;
+ padding:12px;
+ border:1px solid #cfc9b6;
 }
 
 .quick-links p{
-  margin:0 0 6px;
-  font-size:12px;
-  font-weight:700;
-  color:var(--g);
+ margin:0 0 6px;
+ font-size:12px;
+ font-weight:700;
+ color:var(--g);
 }
 
 .quick-links a{
-  display:inline-block;
-  margin-right:15px;
-  color:var(--g);
-  text-decoration:none;
-  font-size:13px;
-  font-weight:700;
-  border-bottom:1px solid var(--o);
-  padding-bottom:1px;
+ display:inline-block;
+ margin-right:15px;
+ color:var(--g);
+ text-decoration:none;
+ font-size:13px;
+ font-weight:700;
+ border-bottom:1px solid var(--o);
+ padding-bottom:1px;
 }
 
 .quick-links a:hover{color:var(--o)}
@@ -197,74 +197,74 @@ summary{
 /* FOGLIO MENU */
 
 #sheet{
-  display:none;
-  flex-direction:column;
-  min-height:720px;
-  background:#fff;
-  margin-top:16px;
-  border-radius:6px;
-  box-shadow:0 2px 10px #0002;
-  overflow:hidden;
-  width:100%;
-  max-width:500px;
-  margin-left:auto;
-  margin-right:auto;
+ display:none;
+ flex-direction:column;
+ min-height:720px;
+ background:#fff;
+ margin-top:16px;
+ border-radius:6px;
+ box-shadow:0 2px 10px #0002;
+ overflow:hidden;
+ width:100%;
+ max-width:500px;
+ margin-left:auto;
+ margin-right:auto;
 }
 
 .topband{
-  background:var(--gband);
-  padding:14px 0;
-  text-align:center;
-  width:100%;
-  flex-shrink:0;
+ background:var(--gband);
+ padding:14px 0;
+ text-align:center;
+ width:100%;
+ flex-shrink:0;
 }
 
 .topband img{
-  width:45%;
-  height:auto;
-  display:block;
-  margin:0 auto;
-  filter: none !important;
+ width:45%;
+ height:auto;
+ display:block;
+ margin:0 auto;
+ filter: none !important;
 }
 
 .botband{
-  background:var(--gband);
-  margin-top:auto;
-  padding-top:12px;
-  width:100%;
-  flex-shrink:0;
+ background:var(--gband);
+ margin-top:auto;
+ padding-top:12px;
+ width:100%;
+ flex-shrink:0;
 }
 
 .botband img{
-  width:60%;
-  height:auto;
-  display:block;
-  margin:0 auto;
-  filter:brightness(0) saturate(100%)
-         invert(35%) sepia(76%) saturate(600%)
-         hue-rotate(8deg) brightness(85%) contrast(95%);
+ width:60%;
+ height:auto;
+ display:block;
+ margin:0 auto;
+ filter:brightness(0) saturate(100%)
+ invert(35%) sepia(76%) saturate(600%)
+ hue-rotate(8deg) brightness(85%) contrast(95%);
 }
 
 /* EMPFEHLUNGSKARTE: niente banda colorata e niente casetta in basso, solo la bandiera */
 
 #sheet.empf .botband{
-  background:transparent !important;
-  padding-top:0 !important;
+ background:transparent !important;
+ padding-top:0 !important;
 }
 
 #sheet.empf .botband img{
-  display:none !important;
+ display:none !important;
 }
 
 #sheet.empf .sub{
-  padding-bottom:4px;
-  margin-bottom:28px;
+ padding-bottom:4px;
+ margin-bottom:28px;
 }
 
 .flag{
-  display:flex;
-  height:7px;
-  width:100%;
+ display:flex;
+ height:7px;
+ width:100%;
 }
 
 .flag i{flex:1}
@@ -275,120 +275,120 @@ summary{
 /* AREA TESTO */
 
 .inner{
-  padding:19px 30px 10px;
-  flex:1;
-  min-height:0;
+ padding:19px 30px 10px;
+ flex:1;
+ min-height:0;
 }
 
 .title{
-  text-align:center;
-  color:var(--g);
-  font-size:32px;
-  font-weight:400;
-  font-family:'Quicksand',sans-serif;
-  line-height:1.15;
-  margin:0 0 4px;
+ text-align:center;
+ color:var(--g);
+ font-size:32px;
+ font-weight:400;
+ font-family:'Quicksand',sans-serif;
+ line-height:1.15;
+ margin:0 0 4px;
 }
 
 .sub{
-  text-align:center;
-  color:var(--o);
-  letter-spacing:.3em;
-  font-size:11px;
-  font-weight:700;
-  font-family:'Quicksand',sans-serif;
-  padding-bottom:11px;
-  border-bottom:1px solid var(--o);
-  margin-bottom:12px;
+ text-align:center;
+ color:var(--o);
+ letter-spacing:.3em;
+ font-size:11px;
+ font-weight:700;
+ font-family:'Quicksand',sans-serif;
+ padding-bottom:11px;
+ border-bottom:1px solid var(--o);
+ margin-bottom:12px;
 }
 
 .day{
-  text-align:center;
-  color:var(--g);
-  font-size:23px;
-  font-weight:400;
-  font-family:'Quicksand',sans-serif;
-  margin:5px 0 7px;
+ text-align:center;
+ color:var(--g);
+ font-size:23px;
+ font-weight:400;
+ font-family:'Quicksand',sans-serif;
+ margin:5px 0 7px;
 }
 
 /* PIATTI */
 
 .dish-wrapper{
-  padding:5px 0;
-  border-bottom:1px solid #e8e8e8;
+ padding:5px 0;
+ border-bottom:1px solid #e8e8e8;
 }
 
 .dish-wrapper:last-of-type{
-  border-bottom:none;
+ border-bottom:none;
 }
 
 .dish{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:12px;
-  padding:2px 0;
-  font-size:14px;
-  line-height:1.4;
-  font-family:'Quicksand',sans-serif;
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:12px;
+ padding:2px 0;
+ font-size:14px;
+ line-height:1.4;
+ font-family:'Quicksand',sans-serif;
 }
 
 .dish .n{
-  outline:none;
-  text-align:left;
-  font-weight:400;
-  font-family:'Quicksand',sans-serif;
-  flex:1;
-  min-width:0;
-  overflow-wrap:anywhere;
+ outline:none;
+ text-align:left;
+ font-weight:400;
+ font-family:'Quicksand',sans-serif;
+ flex:1;
+ min-width:0;
+ overflow-wrap:anywhere;
 }
 
 .dish .p{
-  font-weight:700;
-  color:var(--g);
-  outline:none;
-  white-space:nowrap;
-  text-align:right;
-  font-family:'Quicksand',sans-serif;
-  flex-shrink:0;
+ font-weight:700;
+ color:var(--g);
+ outline:none;
+ white-space:nowrap;
+ text-align:right;
+ font-family:'Quicksand',sans-serif;
+ flex-shrink:0;
 }
 
 .dish-wrapper .dish .n,
 .dish-wrapper .dish .p{
-  font-size:19px;
+ font-size:19px;
 }
 
 .desc{
-  font-size:14px;
-  color:#666;
-  font-style:italic;
-  margin-top:2px;
-  text-align:left;
-  outline:none;
-  font-family:'Quicksand',sans-serif;
-  line-height:1.35;
+ font-size:14px;
+ color:#666;
+ font-style:italic;
+ margin-top:2px;
+ text-align:left;
+ outline:none;
+ font-family:'Quicksand',sans-serif;
+ line-height:1.35;
 }
 
 /* CATEGORIE */
 
 .category-title{
-  color:var(--darkgold);
-  font-size:17px;
-  font-weight:700;
-  margin:14px 0 6px;
-  border-bottom:1px dashed var(--o);
-  padding-bottom:4px;
-  text-transform:uppercase;
-  font-family:'Quicksand',sans-serif;
-  text-align:center;
-  line-height:1.2;
+ color:var(--darkgold);
+ font-size:17px;
+ font-weight:700;
+ margin:14px 0 6px;
+ border-bottom:1px dashed var(--o);
+ padding-bottom:4px;
+ text-transform:uppercase;
+ font-family:'Quicksand',sans-serif;
+ text-align:center;
+ line-height:1.2;
 }
 
 .hint{
-  font-size:12px;
-  color:#777;
-  text-align:center;
-  margin-top:8px;
+ font-size:12px;
+ color:#777;
+ text-align:center;
+ margin-top:8px;
 }
 
 /* PDF Empfehlungskarte: layout compatto per stare in una pagina A4 */
@@ -418,86 +418,86 @@ summary{
 
 @media print{
 
-  @page{
-    size:A4;
-    margin:0;
-  }
+ @page{
+ size:A4;
+ margin:0;
+ }
 
-  html,body{
-    margin:0;
-    padding:0;
-    background:#fff;
-  }
+ html,body{
+ margin:0;
+ padding:0;
+ background:#fff;
+ }
 
-  body{
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-  }
+ body{
+ -webkit-print-color-adjust:exact;
+ print-color-adjust:exact;
+ }
 
-  header,
-  main>*:not(#sheet),
-  .hint{
-    display:none!important;
-  }
+ header,
+ main>*:not(#sheet),
+ .hint{
+ display:none!important;
+ }
 
-  main{
-    padding:0;
-    max-width:none;
-    margin:0;
-  }
+ main{
+ padding:0;
+ max-width:none;
+ margin:0;
+ }
 
-  #sheet{
-    display:flex!important;
-    flex-direction:column;
-    width:210mm;
-    height:297mm;
-    min-height:297mm;
-    max-width:none;
-    box-shadow:none;
-    margin:0;
-    border-radius:0;
-    overflow:hidden;
-    page-break-after:avoid;
-    break-after:avoid;
-  }
+ #sheet{
+ display:flex!important;
+ flex-direction:column;
+ width:210mm;
+ height:297mm;
+ min-height:297mm;
+ max-width:none;
+ box-shadow:none;
+ margin:0;
+ border-radius:0;
+ overflow:hidden;
+ page-break-after:avoid;
+ break-after:avoid;
+ }
 
-  .topband{
-    height:45mm;
-    min-height:45mm;
-    padding:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--gband)!important;
-  }
+ .topband{
+ height:45mm;
+ min-height:45mm;
+ padding:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:var(--gband)!important;
+ }
 
-  .topband img{
-    height:35mm;
-    width:auto;
-  }
+ .topband img{
+ height:35mm;
+ width:auto;
+ }
 
-  .inner{
-    flex:1;
-    min-height:0;
-    padding:5mm 15mm 2mm;
-  }
+ .inner{
+ flex:1;
+ min-height:0;
+ padding:5mm 15mm 2mm;
+ }
 
-  .botband{
-    margin-top:auto;
-    height:auto;
-    padding-top:0;
-    background:var(--gband)!important;
-    flex-shrink:0;
-  }
+ .botband{
+ margin-top:auto;
+ height:auto;
+ padding-top:0;
+ background:var(--gband)!important;
+ flex-shrink:0;
+ }
 
-  #sheet.empf .botband{
-    background:transparent!important;
-  }
+ #sheet.empf .botband{
+ background:transparent!important;
+ }
 
-  .flag{
-    height:2.8mm;
-    flex:none;
-  }
+ .flag{
+ height:2.8mm;
+ flex:none;
+ }
 }
 </style>
 </head>
@@ -505,120 +505,120 @@ summary{
 <body>
 
 <header>
-  <b>KRONE</b>
-  <h1 id="mainHeaderTitle">Mittagstisch</h1>
+ <b>KRONE</b>
+ <h1 id="mainHeaderTitle">Mittagstisch</h1>
 </header>
 
 <main>
 
-  <label>Seleziona Cosa Vuoi Creare:</label>
+ <label>Seleziona Cosa Vuoi Creare:</label>
 
-  <div class="tab-container">
-    <button class="tab-btn active" id="tabMittag">1. Mittagstisch</button>
-    <button class="tab-btn" id="tabEmpf">2. Empfehlungskarte</button>
-    <button class="tab-btn" id="tabWein">3. Weinkarte</button>
-  </div>
+ <div class="tab-container">
+ <button class="tab-btn active" id="tabMittag">1. Mittagstisch</button>
+ <button class="tab-btn" id="tabEmpf">2. Empfehlungskarte</button>
+ <button class="tab-btn" id="tabWein">3. Weinkarte</button>
+ </div>
 
-  <div class="quick-links">
-    <p>🔗 Link Rapidi al tuo Sito:</p>
-    <a href="https://trattoria-pizzeria-krone.de/home#a9be7e1c-5c87-4fd2-88f6-b17fd602523c" target="_blank">Apri Mittagstisch</a>
-    <a href="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7" target="_blank">Apri Empfehlungskarte</a>
-    <a href="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7" target="_blank">Apri Weinkarte</a>
-  </div>
+ <div class="quick-links">
+ <p>🔗 Link Rapidi al tuo Sito:</p>
+ <a href="https://trattoria-pizzeria-krone.de/home#a9be7e1c-5c87-4fd2-88f6-b17fd602523c" target="_blank">Apri Mittagstisch</a>
+ <a href="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7" target="_blank">Apri Empfehlungskarte</a>
+ <a href="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7" target="_blank">Apri Weinkarte</a>
+ </div>
 
-  <!-- MITTAGSTISCH -->
+ <!-- MITTAGSTISCH -->
 
-  <div id="sectionMittag" class="menu-section active">
+ <div id="sectionMittag" class="menu-section active">
 
-    <label for="urlMittag">Link della pagina pranzo</label>
-    <input id="urlMittag" type="url" value="https://trattoria-pizzeria-krone.de/home#a9be7e1c-5c87-4fd2-88f6-b17fd602523c">
+ <label for="urlMittag">Link della pagina pranzo</label>
+ <input id="urlMittag" type="url" value="https://trattoria-pizzeria-krone.de/home#a9be7e1c-5c87-4fd2-88f6-b17fd602523c">
 
-    <label for="dayMittag">Seleziona Giorno della Settimana</label>
-    <select id="dayMittag"></select>
+ <label for="dayMittag">Seleziona Giorno della Settimana</label>
+ <select id="dayMittag"></select>
 
-    <button class="main" id="goMittag">Crea Menù Mittagstisch</button>
-  </div>
+ <button class="main" id="goMittag">Crea Menù Mittagstisch</button>
+ </div>
 
-  <!-- EMPFEHLUNGSKARTE -->
+ <!-- EMPFEHLUNGSKARTE -->
 
-  <div id="sectionEmpf" class="menu-section">
+ <div id="sectionEmpf" class="menu-section">
 
-    <label for="urlEmpf">Link della pagina raccomandazioni</label>
-    <input id="urlEmpf" type="url" value="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7">
+ <label for="urlEmpf">Link della pagina raccomandazioni</label>
+ <input id="urlEmpf" type="url" value="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7">
 
-    <button class="main" id="goEmpf">Crea Menù Empfehlungskarte</button>
-  </div>
+ <button class="main" id="goEmpf">Crea Menù Empfehlungskarte</button>
+ </div>
 
-  <!-- WEINKARTE -->
-  <div id="sectionWein" class="menu-section">
-    <label for="urlWein">Link della pagina contenente i vini</label>
-    <input id="urlWein" type="url" value="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7">
-    <button class="main" id="goWein">Crea Weinkarte</button>
-    <p style="font-size:13px;margin:10px 0 0">
-      Se la lettura automatica non trova la carta vini, apri il sito e copia il testo da Rotwein in poi.
-    </p>
-    <button class="alt" id="pasteWine" type="button" style="margin-top:8px">Incolla la carta vini</button>
-  </div>
+ <!-- WEINKARTE -->
+ <div id="sectionWein" class="menu-section">
+ <label for="urlWein">Link della pagina contenente i vini</label>
+ <input id="urlWein" type="url" value="https://trattoria-pizzeria-krone.de/home#03ce3203-1647-403b-8655-5e0b8d18a3a7">
+ <button class="main" id="goWein">Crea Weinkarte</button>
+ <p style="font-size:13px;margin:10px 0 0">
+ Se la lettura automatica non trova la carta vini, apri il sito e copia il testo da Rotwein in poi.
+ </p>
+ <button class="alt" id="pasteWine" type="button" style="margin-top:8px">Incolla la carta vini</button>
+ </div>
 
-  <div id="status"></div>
+ <div id="status"></div>
 
-  <!-- FOGLIO MENU -->
+ <!-- FOGLIO MENU -->
 
-  <div id="sheet">
+ <div id="sheet">
 
-    <div class="topband">
-      <img src="logo_t.png" alt="KRONE">
-    </div>
+ <div class="topband">
+ <img src="logo_t.png" alt="KRONE">
+ </div>
 
-    <div class="inner" id="sheetInner">
+ <div class="inner" id="sheetInner">
 
-      <div class="title" id="sheetTitle">Mittagstisch</div>
-      <div class="sub" id="sheetSubtitle">TAGESGERICHTE</div>
-      <div class="day" id="sheetDay"></div>
-      <div id="dishes"></div>
+ <div class="title" id="sheetTitle">Mittagstisch</div>
+ <div class="sub" id="sheetSubtitle">TAGESGERICHTE</div>
+ <div class="day" id="sheetDay"></div>
+ <div id="dishes"></div>
 
-    </div>
+ </div>
 
-    <div class="botband" id="sheetBotBand">
-      <img src="foot_t.png" alt="" id="sheetBotImg">
-      <div class="flag">
-        <i></i><i></i><i></i>
-      </div>
-    </div>
+ <div class="botband" id="sheetBotBand">
+ <img src="foot_t.png" alt="" id="sheetBotImg">
+ <div class="flag">
+ <i></i><i></i><i></i>
+ </div>
+ </div>
 
-  </div>
+ </div>
 
-  <div class="hint" id="hint" style="display:none">
-    Puoi toccare un piatto, una descrizione o un prezzo per correggerlo prima di salvare.
-  </div>
+ <div class="hint" id="hint" style="display:none">
+ Puoi toccare un piatto, una descrizione o un prezzo per correggerlo prima di salvare.
+ </div>
 
-  <div class="row" id="actions" style="display:none">
-    <button class="alt" id="photo">Salva come Foto</button>
-    <button class="alt" id="pdf">Salva PDF</button>
-  </div>
+ <div class="row" id="actions" style="display:none">
+ <button class="alt" id="photo">Salva come Foto</button>
+ <button class="alt" id="pdf">Salva PDF</button>
+ </div>
 
-  <details id="manualPasteDetails">
-    <summary>Se non legge il sito: incolla il testo</summary>
-    <p style="font-size:13px;margin:8px 0">Copia dal sito il testo e incollalo qui sotto.</p>
-    <textarea id="paste" rows="8" placeholder="Incolla il testo del menù copiato dal sito..."></textarea>
-    <button class="main" id="usePaste">Usa il testo incollato</button>
-  </details>
+ <details id="manualPasteDetails">
+ <summary>Se non legge il sito: incolla il testo</summary>
+ <p style="font-size:13px;margin:8px 0">Copia dal sito il testo e incollalo qui sotto.</p>
+ <textarea id="paste" rows="8" placeholder="Incolla il testo del menù copiato dal sito..."></textarea>
+ <button class="main" id="usePaste">Usa il testo incollato</button>
+ </details>
 
 </main>
 
 <script>
 const DAYS = [
-  "Montag","Dienstag","Mittwoch","Donnerstag",
-  "Freitag","Samstag","Sonntag"
+ "Montag","Dienstag","Mittwoch","Donnerstag",
+ "Freitag","Samstag","Sonntag"
 ];
 
 const PRICE_REGEX = /^\s*(?:€\s*)?(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|EUR)?\s*$/;
 
 const CATEGORIES = [
-  "vorspeisen",
-  "hauptgerichte",
-  "getränke",
-  "desserts"
+ "vorspeisen",
+ "hauptgerichte",
+ "getränke",
+ "desserts"
 ];
 
 let selectedMenuType = "mittag";
@@ -627,978 +627,997 @@ let selectedMenuType = "mittag";
 
 function formatPrice(str){
 
-  const n = parseFloat(String(str).replace(",","."));
+ const n = parseFloat(String(str).replace(",","."));
 
-  if(isNaN(n)) return str;
+ if(isNaN(n)) return str;
 
-  return n.toFixed(2).replace(".",",");
+ return n.toFixed(2).replace(".",",");
 }
 
 /* PARSER MITTAGSTISCH */
 
 function parseMittagstisch(text, day){
 
-  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
-  const daysLow = DAYS.map(d => d.toLowerCase());
+ const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+ const daysLow = DAYS.map(d => d.toLowerCase());
 
-  for(let i=0;i<lines.length;i++){
+ for(let i=0;i<lines.length;i++){
 
-    if(lines[i].toLowerCase() !== day.toLowerCase()) continue;
+ if(lines[i].toLowerCase() !== day.toLowerCase()) continue;
 
-    const dishes = [];
-    let buf = [];
+ const dishes = [];
+ let buf = [];
 
-    for(let j=i+1;j<lines.length;j++){
+ for(let j=i+1;j<lines.length;j++){
 
-      const x = lines[j];
+ const x = lines[j];
 
-      if(daysLow.includes(x.toLowerCase())) break;
+ if(daysLow.includes(x.toLowerCase())) break;
 
-      const m = x.match(PRICE_REGEX);
+ const m = x.match(PRICE_REGEX);
 
-      if(m){
+ if(m){
 
-        if(buf.length){
-          dishes.push([buf.slice(-2).join(" "),formatPrice(m[1])]);
-        }
+ if(buf.length){
+ dishes.push([buf.slice(-2).join(" "),formatPrice(m[1])]);
+ }
 
-        buf = [];
+ buf = [];
 
-      }else{
+ }else{
 
-        buf.push(x);
+ buf.push(x);
 
-        if(dishes.length && buf.length > 3) break;
-      }
-    }
+ if(dishes.length && buf.length > 3) break;
+ }
+ }
 
-    if(dishes.length) return dishes;
-  }
+ if(dishes.length) return dishes;
+ }
 
-  return [];
+ return [];
 }
 
 /* ESTRAZIONE PREZZI */
 
 function extractCleanPrice(line){
 
-  const cleaned = line.replace(/€/g,"").replace(/EUR/g,"").trim();
+ const cleaned = line.replace(/€/g,"").replace(/EUR/g,"").trim();
 
-  const match = cleaned.match(/^(\d{1,3}[.,]\d{1,2})$|^(\d{1,3})$/);
+ const match = cleaned.match(/^(\d{1,3}[.,]\d{1,2})$|^(\d{1,3})$/);
 
-  return match ? formatPrice(match[1] || match[2]) : null;
+ return match ? formatPrice(match[1] || match[2]) : null;
 }
 
 /* PARSER EMPFEHLUNGSKARTE */
 
 function parseEmpfehlungskarte(text){
 
-  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
-  const dishes = [];
+ const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
 
-  let currentCategory = "";
+ const headingKey = line => line.toLowerCase()
+ .replace(/ß/g, "ss")
+ .normalize("NFD")
+ .replace(/[\u0300-\u036f]/g, "")
+ .replace(/\s*:\s*$/, "")
+ .trim();
 
-  const daysLow = DAYS.map(d => d.toLowerCase());
+ const firstCategory = lines.findIndex(line =>
+ CATEGORIES.includes(line.toLowerCase())
+ );
 
-  let mittagStartIdx = -1;
-  let mittagEndIdx = -1;
+ const endOfMenu = /^(?:weinkarte|rotwein(?:e)?|weisswein(?:e)?|rose(?:wein(?:e)?|s)?|schaumwein(?:e)?|perlwein(?:e)?|offene weine|flaschenweine|prosecco|champagner|spumante|sekt|und jetzt bleibt nur noch eine frage|kontakt(?:ieren sie uns)?)$/;
 
-  for(let i=0;i<lines.length;i++){
+ const endIndex = lines.findIndex((line, index) =>
+ index > firstCategory && endOfMenu.test(headingKey(line))
+ );
 
-    const lineLow = lines[i].toLowerCase();
+ if(endIndex !== -1) lines.splice(endIndex);
+ const dishes = [];
 
-    if(daysLow.includes(lineLow)){
+ let currentCategory = "";
 
-      if(mittagStartIdx === -1){
-        mittagStartIdx = i;
-      }
+ const daysLow = DAYS.map(d => d.toLowerCase());
 
-      mittagEndIdx = i;
-    }
-  }
+ let mittagStartIdx = -1;
+ let mittagEndIdx = -1;
 
-  let rangeToSkipStart = -1;
-  let rangeToSkipEnd = -1;
+ for(let i=0;i<lines.length;i++){
 
-  if(mittagStartIdx !== -1){
+ const lineLow = lines[i].toLowerCase();
 
-    rangeToSkipStart = mittagStartIdx;
-    rangeToSkipEnd = lines.length;
+ if(daysLow.includes(lineLow)){
 
-    for(let k=mittagEndIdx+1;k<lines.length;k++){
+ if(mittagStartIdx === -1){
+ mittagStartIdx = i;
+ }
 
-      if(CATEGORIES.includes(lines[k].toLowerCase())){
-        rangeToSkipEnd = k;
-        break;
-      }
-    }
-  }
+ mittagEndIdx = i;
+ }
+ }
 
-  for(let i=0;i<lines.length;i++){
+ let rangeToSkipStart = -1;
+ let rangeToSkipEnd = -1;
 
-    if(i>=rangeToSkipStart && i<rangeToSkipEnd){
-      continue;
-    }
+ if(mittagStartIdx !== -1){
 
-    const line = lines[i];
-    const lineLow = line.toLowerCase();
+ rangeToSkipStart = mittagStartIdx;
+ rangeToSkipEnd = lines.length;
 
-    if(CATEGORIES.includes(lineLow)){
-      currentCategory = line;
-      continue;
-    }
+ for(let k=mittagEndIdx+1;k<lines.length;k++){
 
-    const priceVal = extractCleanPrice(line);
+ if(CATEGORIES.includes(lines[k].toLowerCase())){
+ rangeToSkipEnd = k;
+ break;
+ }
+ }
+ }
 
-    if(priceVal){
+ for(let i=0;i<lines.length;i++){
 
-      let name = "";
-      let desc = "";
+ if(i>=rangeToSkipStart && i<rangeToSkipEnd){
+ continue;
+ }
 
-      if(i-1>=0){
+ const line = lines[i];
+ const lineLow = line.toLowerCase();
 
-        name = lines[i-1];
+ if(CATEGORIES.includes(lineLow)){
+ currentCategory = line;
+ continue;
+ }
 
-        if(
-          CATEGORIES.includes(name.toLowerCase()) ||
-          daysLow.includes(name.toLowerCase())
-        ){
-          name = "Specialità dello Chef";
-        }
-      }
+ const priceVal = extractCleanPrice(line);
 
-      if(i+1<lines.length){
+ if(priceVal){
 
-        const nextLine = lines[i+1];
+ let name = "";
+ let desc = "";
 
-        if(
-          !extractCleanPrice(nextLine) &&
-          !CATEGORIES.includes(nextLine.toLowerCase()) &&
-          !daysLow.includes(nextLine.toLowerCase())
-        ){
-          desc = nextLine;
-        }
-      }
+ if(i-1>=0){
 
-      dishes.push({
-        category:currentCategory || "Empfehlungen",
-        name:name,
-        price:priceVal,
-        desc:desc
-      });
-    }
-  }
+ name = lines[i-1];
 
-  return dishes;
+ if(
+ CATEGORIES.includes(name.toLowerCase()) ||
+ daysLow.includes(name.toLowerCase())
+ ){
+ name = "Specialità dello Chef";
+ }
+ }
+
+ if(i+1<lines.length){
+
+ const nextLine = lines[i+1];
+
+ if(
+ !extractCleanPrice(nextLine) &&
+ !CATEGORIES.includes(nextLine.toLowerCase()) &&
+ !daysLow.includes(nextLine.toLowerCase())
+ ){
+ desc = nextLine;
+ }
+ }
+
+ dishes.push({
+ category:currentCategory || "Empfehlungen",
+ name:name,
+ price:priceVal,
+ desc:desc
+ });
+ }
+ }
+
+ return dishes;
 }
 
 
 /* PARSER WEINKARTE */
 function decodeWineText(text){
-  const named = {apos:"'", rsquo:"’", lsquo:"‘", quot:'"', amp:"&",
-    nbsp:" ", ldquo:"“", rdquo:"”", euro:"€", lt:"<", gt:">"};
-  let value = String(text || "");
-  for(let pass = 0; pass < 3; pass++){
-    const next = value.replace(/&(#x[\da-f]+|#\d+|[a-z][a-z\d]*);/gi, (whole, entity) => {
-      if(entity[0] !== "#"){
-        const key = entity.toLowerCase();
-        return Object.prototype.hasOwnProperty.call(named,key) ? named[key] : whole;
-      }
-      const hex = entity[1].toLowerCase() === "x";
-      const n = parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10);
-      if(n < 32 || (n >= 127 && n < 160) || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) return whole;
-      return String.fromCodePoint(n);
-    });
-    if(next === value) break;
-    value = next;
-  }
-  return value;
+ const named = {apos:"'", rsquo:"’", lsquo:"‘", quot:'"', amp:"&",
+ nbsp:" ", ldquo:"“", rdquo:"”", euro:"€", lt:"<", gt:">"};
+ let value = String(text || "");
+ for(let pass = 0; pass < 3; pass++){
+ const next = value.replace(/&(#x[\da-f]+|#\d+|[a-z][a-z\d]*);/gi, (whole, entity) => {
+ if(entity[0] !== "#"){
+ const key = entity.toLowerCase();
+ return Object.prototype.hasOwnProperty.call(named,key) ? named[key] : whole;
+ }
+ const hex = entity[1].toLowerCase() === "x";
+ const n = parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10);
+ if(n < 32 || (n >= 127 && n < 160) || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) return whole;
+ return String.fromCodePoint(n);
+ });
+ if(next === value) break;
+ value = next;
+ }
+ return value;
 }
 
 function parseWeinkarte(text){
-  const lines = decodeWineText(text).split(/\r?\n/)
-    .map(line => line.replace(/\u00a0/g, " ").trim()).filter(Boolean);
-  const key = line => line.toLowerCase().replace(/ß/g, "ss")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ").replace(/:$/, "").trim();
-  const categories = /^(?:rotwein(?:e)?|weisswein(?:e)?|rose(?:wein(?:e)?|s)?|schaumwein(?:e)?|perlwein(?:e)?|offene weine|flaschenweine|prosecco|champagner|spumante|sekt)$/;
-  const stops = /^(?:mittagstisch|empfehlungen|empfehlungskarte|vorspeisen|hauptgerichte|getranke|getraenke|desserts?|kontakt(?:ieren sie uns)?|offnungszeiten|impressum|datenschutz|copyright\b.*)$/;
-  const priceAtEnd = /^(.+?)\s+(?:(?:€\s*)?(\d{1,3}[.,]\d{1,2})(?:\s*(?:€|EUR))?|(\d{1,3})\s*(?:€|EUR))$/i;
-  const looksLikeDesc = line => /\b(?:flasche[n]?|glas|cl|ml)\b|\d[.,]\d+\s*l\b|\s[-–—]\s/i.test(line);
-  const chunks = [];
-  let wines = [], category = "", pending = [], last = null;
+ const lines = decodeWineText(text).split(/\r?\n/)
+ .map(line => line.replace(/\u00a0/g, " ").trim()).filter(Boolean);
+ const key = line => line.toLowerCase().replace(/ß/g, "ss")
+ .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+ .replace(/\s+/g, " ").replace(/:$/, "").trim();
+ const categories = /^(?:rotwein(?:e)?|weisswein(?:e)?|rose(?:wein(?:e)?|s)?|schaumwein(?:e)?|perlwein(?:e)?|offene weine|flaschenweine|prosecco|champagner|spumante|sekt)$/;
+ const stops = /^(?:mittagstisch|empfehlungen|empfehlungskarte|vorspeisen|hauptgerichte|getranke|getraenke|desserts?|kontakt(?:ieren sie uns)?|offnungszeiten|impressum|datenschutz|copyright\b.*)$/;
+ const priceAtEnd = /^(.+?)\s+(?:(?:€\s*)?(\d{1,3}[.,]\d{1,2})(?:\s*(?:€|EUR))?|(\d{1,3})\s*(?:€|EUR))$/i;
+ const looksLikeDesc = line => /\b(?:flasche[n]?|glas|cl|ml)\b|\d[.,]\d+\s*l\b|\s[-–—]\s/i.test(line);
+ const chunks = [];
+ let wines = [], category = "", pending = [], last = null;
 
-  function endChunk(){
-    if(wines.length) chunks.push(wines);
-    wines = []; category = ""; pending = []; last = null;
-  }
+ function endChunk(){
+ if(wines.length) chunks.push(wines);
+ wines = []; category = ""; pending = []; last = null;
+ }
 
-  for(const line of lines){
-    const normalized = key(line);
-    if(normalized === "weinkarte" || stops.test(normalized)){
-      endChunk();
-      continue;
-    }
-    if(categories.test(normalized)){
-      category = line.replace(/:$/, ""); pending = []; last = null;
-      continue;
-    }
-    if(!category) continue;
+ for(const line of lines){
+ const normalized = key(line);
+ if(normalized === "weinkarte" || stops.test(normalized)){
+ endChunk();
+ continue;
+ }
+ if(categories.test(normalized)){
+ category = line.replace(/:$/, ""); pending = []; last = null;
+ continue;
+ }
+ if(!category) continue;
 
-    const standalone = line.match(PRICE_REGEX);
-    const inline = standalone ? null : line.match(priceAtEnd);
-    if(!standalone && !inline){
-      if(last && !pending.length && looksLikeDesc(line)){
-        last.desc = [last.desc, line].filter(Boolean).join(" · ");
-      }else{
-        pending.push(line);
-        last = null;
-      }
-      continue;
-    }
+ const standalone = line.match(PRICE_REGEX);
+ const inline = standalone ? null : line.match(priceAtEnd);
+ if(!standalone && !inline){
+ if(last && !pending.length && looksLikeDesc(line)){
+ last.desc = [last.desc, line].filter(Boolean).join(" · ");
+ }else{
+ pending.push(line);
+ last = null;
+ }
+ continue;
+ }
 
-    const fields = pending.slice();
-    if(inline) fields.push(inline[1].trim());
-    pending = [];
-    last = null;
-    if(!fields.length) continue;
-    const name = fields.shift();
-    if(/\bempfehlung(?:en)?\b/i.test(name) || !/[\p{L}]/u.test(name)) continue;
-    const price = formatPrice(standalone ? standalone[1] : inline[2] || inline[3]);
-    last = {category, name, desc:fields.join(" · "), price};
-    wines.push(last);
-  }
-  endChunk();
-  return chunks.sort((a,b) => b.length-a.length)[0] || [];
+ const fields = pending.slice();
+ if(inline) fields.push(inline[1].trim());
+ pending = [];
+ last = null;
+ if(!fields.length) continue;
+ const name = fields.shift();
+ if(/\bempfehlung(?:en)?\b/i.test(name) || !/[\p{L}]/u.test(name)) continue;
+ const price = formatPrice(standalone ? standalone[1] : inline[2] || inline[3]);
+ last = {category, name, desc:fields.join(" · "), price};
+ wines.push(last);
+ }
+ endChunk();
+ return chunks.sort((a,b) => b.length-a.length)[0] || [];
 }
 
 /* INIZIALIZZAZIONE */
 
 if(typeof document !== "undefined"){
 
-  const $ = id => document.getElementById(id);
+ const $ = id => document.getElementById(id);
 
-  const selectDay = $("dayMittag");
+ const selectDay = $("dayMittag");
 
-  selectDay.innerHTML = "";
+ selectDay.innerHTML = "";
 
-  const todayDe = new Date().toLocaleDateString(
-    "de-DE",
-    {
-      weekday:"long",
-      timeZone:"Europe/Berlin"
-    }
-  );
+ const todayDe = new Date().toLocaleDateString(
+ "de-DE",
+ {
+ weekday:"long",
+ timeZone:"Europe/Berlin"
+ }
+ );
 
-  DAYS.forEach(d => {
+ DAYS.forEach(d => {
 
-    const o = document.createElement("option");
+ const o = document.createElement("option");
 
-    o.value = d;
-    o.textContent = d;
+ o.value = d;
+ o.textContent = d;
 
-    selectDay.appendChild(o);
-  });
+ selectDay.appendChild(o);
+ });
 
-  selectDay.value = DAYS.slice(0,5).includes(todayDe)
-    ? todayDe
-    : "Montag";
+ selectDay.value = DAYS.slice(0,5).includes(todayDe)
+ ? todayDe
+ : "Montag";
 
-  const status = (t,err) => {
+ const status = (t,err) => {
 
-    $("status").textContent = t;
-    $("status").className = err ? "err" : "";
-  };
+ $("status").textContent = t;
+ $("status").className = err ? "err" : "";
+ };
 
-  function hideWineTransitionPreview(){
-    ["sheet", "actions", "hint"].forEach(id => { $(id).style.display = "none"; });
-  }
+ function hideWineTransitionPreview(){
+ ["sheet", "actions", "hint"].forEach(id => { $(id).style.display = "none"; });
+ }
 
-  /* CAMBIO TAB */
+ /* CAMBIO TAB */
 
-  $("tabMittag").onclick = () => {
+ $("tabMittag").onclick = () => {
 
-    if(selectedMenuType === "wein") hideWineTransitionPreview();
-    selectedMenuType = "mittag";
+ if(selectedMenuType === "wein") hideWineTransitionPreview();
+ selectedMenuType = "mittag";
 
-    $("tabMittag").classList.add("active");
-    $("tabEmpf").classList.remove("active");
-    $("tabWein").classList.remove("active");
+ $("tabMittag").classList.add("active");
+ $("tabEmpf").classList.remove("active");
+ $("tabWein").classList.remove("active");
 
-    $("sectionMittag").classList.add("active");
-    $("sectionEmpf").classList.remove("active");
-    $("sectionWein").classList.remove("active");
+ $("sectionMittag").classList.add("active");
+ $("sectionEmpf").classList.remove("active");
+ $("sectionWein").classList.remove("active");
 
-    $("mainHeaderTitle").textContent = "Mittagstisch";
-    $("sheetTitle").textContent = "Mittagstisch";
-    $("sheetSubtitle").textContent = "TAGESGERICHTE";
+ $("mainHeaderTitle").textContent = "Mittagstisch";
+ $("sheetTitle").textContent = "Mittagstisch";
+ $("sheetSubtitle").textContent = "TAGESGERICHTE";
 
-    status("");
-  };
+ status("");
+ };
 
-  $("tabEmpf").onclick = () => {
+ $("tabEmpf").onclick = () => {
 
-    if(selectedMenuType === "wein") hideWineTransitionPreview();
-    selectedMenuType = "empfehlung";
+ if(selectedMenuType === "wein") hideWineTransitionPreview();
+ selectedMenuType = "empfehlung";
 
-    $("tabEmpf").classList.add("active");
-    $("tabMittag").classList.remove("active");
-    $("tabWein").classList.remove("active");
+ $("tabEmpf").classList.add("active");
+ $("tabMittag").classList.remove("active");
+ $("tabWein").classList.remove("active");
 
-    $("sectionEmpf").classList.add("active");
-    $("sectionMittag").classList.remove("active");
-    $("sectionWein").classList.remove("active");
+ $("sectionEmpf").classList.add("active");
+ $("sectionMittag").classList.remove("active");
+ $("sectionWein").classList.remove("active");
 
-    $("mainHeaderTitle").textContent = "Empfehlungskarte";
-    $("sheetTitle").textContent = "Empfehlungskarte";
-    $("sheetSubtitle").textContent = "";
+ $("mainHeaderTitle").textContent = "Empfehlungskarte";
+ $("sheetTitle").textContent = "Empfehlungskarte";
+ $("sheetSubtitle").textContent = "";
 
-    status("");
-  };
+ status("");
+ };
 
 
-  $("tabWein").onclick=()=>{
-    if(selectedMenuType !== "wein") hideWineTransitionPreview();
-    selectedMenuType="wein";
-    $("tabWein").classList.add("active");$("tabMittag").classList.remove("active");$("tabEmpf").classList.remove("active");
-    $("sectionWein").classList.add("active");$("sectionMittag").classList.remove("active");$("sectionEmpf").classList.remove("active");
-    $("mainHeaderTitle").textContent="Weinkarte";$("sheetTitle").textContent="Weinkarte";$("sheetSubtitle").textContent="VINI ITALIANI";status("");
-  };
+ $("tabWein").onclick=()=>{
+ if(selectedMenuType !== "wein") hideWineTransitionPreview();
+ selectedMenuType="wein";
+ $("tabWein").classList.add("active");$("tabMittag").classList.remove("active");$("tabEmpf").classList.remove("active");
+ $("sectionWein").classList.add("active");$("sectionMittag").classList.remove("active");$("sectionEmpf").classList.remove("active");
+ $("mainHeaderTitle").textContent="Weinkarte";$("sheetTitle").textContent="Weinkarte";$("sheetSubtitle").textContent="VINI ITALIANI";status("");
+ };
 
-  /* VISUALIZZAZIONE MITTAGSTISCH */
+ /* VISUALIZZAZIONE MITTAGSTISCH */
 
-  function renderMittag(day,dishes){
+ function renderMittag(day,dishes){
 
-    // Mittagstisch: banda e casetta restano
-    $("sheet").classList.remove("empf");
+ // Mittagstisch: banda e casetta restano
+ $("sheet").classList.remove("empf");
 
-    $("sheetDay").style.display = "block";
-    $("sheetDay").textContent = day;
+ $("sheetDay").style.display = "block";
+ $("sheetDay").textContent = day;
 
-    const inner = $("sheetInner");
-    inner.style.transform = "none";
-    inner.style.transformOrigin = "top center";
+ const inner = $("sheetInner");
+ inner.style.transform = "none";
+ inner.style.transformOrigin = "top center";
 
-    $("sheetBotBand").style.background = "";
-    $("sheetBotImg").style.display = "block";
+ $("sheetBotBand").style.background = "";
+ $("sheetBotImg").style.display = "block";
 
-    $("dishes").innerHTML = "";
+ $("dishes").innerHTML = "";
 
-    dishes.forEach(([n,p]) => {
+ dishes.forEach(([n,p]) => {
 
-      const row = document.createElement("div");
-      row.className = "dish";
+ const row = document.createElement("div");
+ row.className = "dish";
 
-      row.innerHTML =
-        '<span class="n" contenteditable="true"></span>' +
-        '<span class="p" contenteditable="true"></span>';
+ row.innerHTML =
+ '<span class="n" contenteditable="true"></span>' +
+ '<span class="p" contenteditable="true"></span>';
 
-      row.querySelector(".n").textContent = n;
-      row.querySelector(".p").textContent = p + " €";
+ row.querySelector(".n").textContent = n;
+ row.querySelector(".p").textContent = p + " €";
 
-      $("dishes").appendChild(row);
-    });
+ $("dishes").appendChild(row);
+ });
 
-    $("sheet").style.display = "flex";
-    $("actions").style.display = "flex";
-    $("hint").style.display = "block";
+ $("sheet").style.display = "flex";
+ $("actions").style.display = "flex";
+ $("hint").style.display = "block";
 
-    status("Generato: " + dishes.length + " piatti per " + day + ".");
+ status("Generato: " + dishes.length + " piatti per " + day + ".");
 
-    $("sheet").scrollIntoView({behavior:"smooth"});
-  }
+ $("sheet").scrollIntoView({behavior:"smooth"});
+ }
 
-  /* VISUALIZZAZIONE EMPFEHLUNGSKARTE */
+ /* VISUALIZZAZIONE EMPFEHLUNGSKARTE */
 
-  function renderEmpfehlung(dishes){
+ function renderEmpfehlung(dishes){
 
-    // Empfehlungskarte: niente banda colorata e niente casetta, solo la bandiera
-    $("sheet").classList.add("empf");
+ // Empfehlungskarte: niente banda colorata e niente casetta, solo la bandiera
+ $("sheet").classList.add("empf");
 
-    $("sheetDay").style.display = "none";
+ $("sheetDay").style.display = "none";
 
-    $("sheetBotBand").style.background = "transparent";
-    $("sheetBotImg").style.display = "none";
+ $("sheetBotBand").style.background = "transparent";
+ $("sheetBotImg").style.display = "none";
 
-    const container = $("dishes");
+ const container = $("dishes");
 
-    container.innerHTML = "";
+ container.innerHTML = "";
 
-    let lastCat = "";
+ let lastCat = "";
 
-    dishes.forEach(dish => {
+ dishes.forEach(dish => {
 
-      if(
-        dish.category &&
-        dish.category !== lastCat &&
-        dish.category.toLowerCase() !== "empfehlungen"
-      ){
+ if(
+ dish.category &&
+ dish.category !== lastCat &&
+ dish.category.toLowerCase() !== "empfehlungen"
+ ){
 
-        const catHeader = document.createElement("div");
+ const catHeader = document.createElement("div");
 
-        catHeader.className = "category-title";
-        catHeader.textContent = dish.category;
+ catHeader.className = "category-title";
+ catHeader.textContent = dish.category;
 
-        container.appendChild(catHeader);
+ container.appendChild(catHeader);
 
-        lastCat = dish.category;
-      }
+ lastCat = dish.category;
+ }
 
-      const wrapper = document.createElement("div");
+ const wrapper = document.createElement("div");
 
-      wrapper.className = "dish-wrapper";
+ wrapper.className = "dish-wrapper";
 
-      const descHtml = dish.desc
-        ? `<div class="desc" contenteditable="true">${dish.desc}</div>`
-        : "";
+ const descHtml = dish.desc
+ ? `<div class="desc" contenteditable="true">${dish.desc}</div>`
+ : "";
 
-      wrapper.innerHTML = `
-        <div class="dish">
-          <span class="n" contenteditable="true">${dish.name}</span>
-          <span class="p" contenteditable="true">${dish.price} €</span>
-        </div>
-        ${descHtml}
-      `;
+ wrapper.innerHTML = `
+ <div class="dish">
+ <span class="n" contenteditable="true">${dish.name}</span>
+ <span class="p" contenteditable="true">${dish.price} €</span>
+ </div>
+ ${descHtml}
+ `;
 
-      container.appendChild(wrapper);
-    });
+ container.appendChild(wrapper);
+ });
 
-    $("sheet").style.display = "flex";
-    $("actions").style.display = "flex";
-    $("hint").style.display = "block";
+ $("sheet").style.display = "flex";
+ $("actions").style.display = "flex";
+ $("hint").style.display = "block";
 
-    const inner = $("sheetInner");
-    inner.style.transform = "none";
+ const inner = $("sheetInner");
+ inner.style.transform = "none";
 
-    requestAnimationFrame(() => {
-      const availableHeight = 580;
-      const currentHeight = inner.scrollHeight;
+ requestAnimationFrame(() => {
+ const availableHeight = 580;
+ const currentHeight = inner.scrollHeight;
 
-      if (currentHeight > availableHeight) {
-        const scaleFactor = Math.max(0.6, availableHeight / currentHeight);
-        inner.style.transform = `scale(${scaleFactor})`;
-        inner.style.transformOrigin = "top center";
-      } else {
-        inner.style.transform = "none";
-      }
-    });
+ if (currentHeight > availableHeight) {
+ const scaleFactor = Math.max(0.6, availableHeight / currentHeight);
+ inner.style.transform = `scale(${scaleFactor})`;
+ inner.style.transformOrigin = "top center";
+ } else {
+ inner.style.transform = "none";
+ }
+ });
 
-    status("Generato: " + dishes.length + " elementi in una singola pagina.");
+ status("Generato: " + dishes.length + " elementi in una singola pagina.");
 
-    $("sheet").scrollIntoView({behavior:"smooth"});
-  }
+ $("sheet").scrollIntoView({behavior:"smooth"});
+ }
 
 
-  /* VISUALIZZAZIONE WEINKARTE */
-  function renderWeinkarte(wines){
-    // The existing card renderer uses innerHTML for names, prices and descriptions.
-    const escape = value => String(value).replace(/[&<>"']/g, ch => ({
-      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-    })[ch]);
-    renderEmpfehlung(wines.map(wine => ({
-      ...wine, name:escape(wine.name), price:escape(wine.price), desc:escape(wine.desc)
-    })));
-    $("sheetTitle").textContent = "Weinkarte";
-    $("sheetSubtitle").textContent = "VINI ITALIANI";
-    status("Generata Weinkarte: " + wines.length + " voci, calici e bottiglie inclusi.");
-  }
+ /* VISUALIZZAZIONE WEINKARTE */
+ function renderWeinkarte(wines){
+ // The existing card renderer uses innerHTML for names, prices and descriptions.
+ const escape = value => String(value).replace(/[&<>"']/g, ch => ({
+ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+ })[ch]);
+ renderEmpfehlung(wines.map(wine => ({
+ ...wine, name:escape(wine.name), price:escape(wine.price), desc:escape(wine.desc)
+ })));
+ $("sheetTitle").textContent = "Weinkarte";
+ $("sheetSubtitle").textContent = "VINI ITALIANI";
+ status("Generata Weinkarte: " + wines.length + " voci, calici e bottiglie inclusi.");
+ }
 
-  /* LETTURA SITO MITTAGSTISCH */
+ /* LETTURA SITO MITTAGSTISCH */
 
-  $("goMittag").onclick = async () => {
+ $("goMittag").onclick = async () => {
 
-    const day = $("dayMittag").value;
+ const day = $("dayMittag").value;
 
-    status("Lettura dei dati Mittagstisch...");
+ status("Lettura dei dati Mittagstisch...");
 
-    try{
+ try{
 
-      const targetUrl = $("urlMittag").value.trim();
+ const targetUrl = $("urlMittag").value.trim();
 
-      const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl));
-      const j = await r.json();
+ const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl));
+ const j = await r.json();
 
-      if(j.error) throw new Error(j.error);
+ if(j.error) throw new Error(j.error);
 
-      const dishes = parseMittagstisch(j.text,day);
+ const dishes = parseMittagstisch(j.text,day);
 
-      if(!dishes.length){
+ if(!dishes.length){
 
-        status("Nessun piatto per " + day + " trovato sul sito.",true);
-        return;
-      }
+ status("Nessun piatto per " + day + " trovato sul sito.",true);
+ return;
+ }
 
-      renderMittag(day,dishes);
+ renderMittag(day,dishes);
 
-    }catch(e){
+ }catch(e){
 
-      status("Errore: " + e.message,true);
-    }
-  };
+ status("Errore: " + e.message,true);
+ }
+ };
 
-  /* LETTURA SITO EMPFEHLUNGSKARTE */
+ /* LETTURA SITO EMPFEHLUNGSKARTE */
 
-  $("goEmpf").onclick = async () => {
+ $("goEmpf").onclick = async () => {
 
-    status("Lettura dei dati Empfehlungskarte...");
+ status("Lettura dei dati Empfehlungskarte...");
 
-    try{
+ try{
 
-      const targetUrl = $("urlEmpf").value.trim();
+ const targetUrl = $("urlEmpf").value.trim();
 
-      const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl));
-      const j = await r.json();
+ const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl));
+ const j = await r.json();
 
-      if(j.error) throw new Error(j.error);
+ if(j.error) throw new Error(j.error);
 
-      const dishes = parseEmpfehlungskarte(j.text);
+ const dishes = parseEmpfehlungskarte(j.text);
 
-      if(!dishes.length){
+ if(!dishes.length){
 
-        status("Nessun piatto trovato.",true);
-        return;
-      }
+ status("Nessun piatto trovato.",true);
+ return;
+ }
 
-      renderEmpfehlung(dishes);
+ renderEmpfehlung(dishes);
 
-    }catch(e){
+ }catch(e){
 
-      status("Errore: " + e.message,true);
-    }
-  };
+ status("Errore: " + e.message,true);
+ }
+ };
 
 
-  /* LETTURA SITO WEINKARTE */
-  function showWinePaste(message){
-    $("manualPasteDetails").open = true;
-    status(message, true);
-    $("paste").focus();
-  }
+ /* LETTURA SITO WEINKARTE */
+ function showWinePaste(message){
+ $("manualPasteDetails").open = true;
+ status(message, true);
+ $("paste").focus();
+ }
 
-  $("pasteWine").onclick = async () => {
-    if(selectedMenuType !== "wein") return;
-    $("manualPasteDetails").open = true;
-    try{
-      const text = await navigator.clipboard.readText();
-      if(selectedMenuType !== "wein") return;
-      const wines = parseWeinkarte(text);
-      if(wines.length){ $("paste").value = text; renderWeinkarte(wines); return; }
-    }catch(e){ /* Use the standard paste field if clipboard access is blocked. */ }
-    if(selectedMenuType === "wein") showWinePaste("Copia dal sito la carta da Rotwein in poi, incollala qui e premi Usa il testo incollato.");
-  };
+ $("pasteWine").onclick = async () => {
+ if(selectedMenuType !== "wein") return;
+ $("manualPasteDetails").open = true;
+ try{
+ const text = await navigator.clipboard.readText();
+ if(selectedMenuType !== "wein") return;
+ const wines = parseWeinkarte(text);
+ if(wines.length){ $("paste").value = text; renderWeinkarte(wines); return; }
+ }catch(e){ /* Use the standard paste field if clipboard access is blocked. */ }
+ if(selectedMenuType === "wein") showWinePaste("Copia dal sito la carta da Rotwein in poi, incollala qui e premi Usa il testo incollato.");
+ };
 
-  $("goWein").onclick = async () => {
-    status("Lettura della Weinkarte...");
-    try{
-      const targetUrl = $("urlWein").value.trim();
-      const url = new URL(targetUrl);
-      if(url.protocol !== "https:" || !["trattoria-pizzeria-krone.de", "www.trattoria-pizzeria-krone.de"].includes(url.hostname)){
-        throw new Error("Inserisci un link HTTPS del sito Krone.");
-      }
-      const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl), {cache:"no-store"});
-      const j = await r.json();
-      if(!r.ok || j.error) throw new Error(j.error || ("Errore server " + r.status));
-      if(selectedMenuType !== "wein") return;
-      const wines = parseWeinkarte(j.text);
-      if(wines.length){ renderWeinkarte(wines); return; }
-      showWinePaste("L’API non restituisce la carta vini. Apri Weinkarte, copia il testo da Rotwein in poi e incollalo qui.");
-    }catch(e){
-      if(selectedMenuType === "wein") showWinePaste("Lettura automatica non disponibile. Copia la carta vini dal sito e incollala qui.");
-    }
-  };
+ $("goWein").onclick = async () => {
+ status("Lettura della Weinkarte...");
+ try{
+ const targetUrl = $("urlWein").value.trim();
+ const url = new URL(targetUrl);
+ if(url.protocol !== "https:" || !["trattoria-pizzeria-krone.de", "www.trattoria-pizzeria-krone.de"].includes(url.hostname)){
+ throw new Error("Inserisci un link HTTPS del sito Krone.");
+ }
+ const r = await fetch("/api/menu?url=" + encodeURIComponent(targetUrl), {cache:"no-store"});
+ const j = await r.json();
+ if(!r.ok || j.error) throw new Error(j.error || ("Errore server " + r.status));
+ if(selectedMenuType !== "wein") return;
+ const wines = parseWeinkarte(j.text);
+ if(wines.length){ renderWeinkarte(wines); return; }
+ showWinePaste("L’API non restituisce la carta vini. Apri Weinkarte, copia il testo da Rotwein in poi e incollalo qui.");
+ }catch(e){
+ if(selectedMenuType === "wein") showWinePaste("Lettura automatica non disponibile. Copia la carta vini dal sito e incollala qui.");
+ }
+ };
 
-  /* TESTO INCOLLATO MANUALMENTE */
+ /* TESTO INCOLLATO MANUALMENTE */
 
-  $("usePaste").onclick = () => {
+ $("usePaste").onclick = () => {
 
-    const pasteContent = $("paste").value;
+ const pasteContent = $("paste").value;
 
-    if(selectedMenuType === "mittag"){
+ if(selectedMenuType === "mittag"){
 
-      const day = $("dayMittag").value;
-      const dishes = parseMittagstisch(pasteContent,day);
+ const day = $("dayMittag").value;
+ const dishes = parseMittagstisch(pasteContent,day);
 
-      if(!dishes.length){
+ if(!dishes.length){
 
-        status("Nessun piatto Mittagstisch nel testo.",true);
-        return;
-      }
+ status("Nessun piatto Mittagstisch nel testo.",true);
+ return;
+ }
 
-      renderMittag(day,dishes);
+ renderMittag(day,dishes);
 
-    }else if(selectedMenuType==="wein"){
-      const wines = parseWeinkarte(pasteContent);
-      if(!wines.length){
-        showWinePaste("Nel testo non trovo la carta vini. Includi un’intestazione come Rotwein o Weisswein e le righe con i prezzi.");
-        return;
-      }
-      renderWeinkarte(wines);
-    }else{
+ }else if(selectedMenuType==="wein"){
+ const wines = parseWeinkarte(pasteContent);
+ if(!wines.length){
+ showWinePaste("Nel testo non trovo la carta vini. Includi un’intestazione come Rotwein o Weisswein e le righe con i prezzi.");
+ return;
+ }
+ renderWeinkarte(wines);
+ }else{
 
-      const dishes = parseEmpfehlungskarte(pasteContent);
+ const dishes = parseEmpfehlungskarte(pasteContent);
 
-      if(!dishes.length){
+ if(!dishes.length){
 
-        status("Nessun piatto speciale nel testo.",true);
-        return;
-      }
+ status("Nessun piatto speciale nel testo.",true);
+ return;
+ }
 
-      renderEmpfehlung(dishes);
-    }
-  };
+ renderEmpfehlung(dishes);
+ }
+ };
 
-  /* SALVATAGGIO FILE */
+ /* SALVATAGGIO FILE */
 
-  async function saveFile(blob,name){
+ async function saveFile(blob,name){
 
-    const file = new File(
-      [blob],
-      name,
-      {type:blob.type}
-    );
+ const file = new File(
+ [blob],
+ name,
+ {type:blob.type}
+ );
 
-    if(
-      navigator.canShare &&
-      navigator.canShare({files:[file]})
-    ){
+ if(
+ navigator.canShare &&
+ navigator.canShare({files:[file]})
+ ){
 
-      try{
+ try{
 
-        await navigator.share({
-          files:[file],
-          title:name
-        });
+ await navigator.share({
+ files:[file],
+ title:name
+ });
 
-        return;
+ return;
 
-      }catch(e){
+ }catch(e){
 
-        if(e.name === "AbortError") return;
-      }
-    }
+ if(e.name === "AbortError") return;
+ }
+ }
 
-    const a = document.createElement("a");
+ const a = document.createElement("a");
 
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
+ a.href = URL.createObjectURL(blob);
+ a.download = name;
 
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ }
 
-  const stamp = () => new Date().toISOString().slice(0,10);
+ const stamp = () => new Date().toISOString().slice(0,10);
 
-  /* ESPORTAZIONE FOTO */
+ /* ESPORTAZIONE FOTO */
 
-  $("photo").onclick = async () => {
+ $("photo").onclick = async () => {
 
-    status("Generazione dell'immagine...");
+ status("Generazione dell'immagine...");
 
-    try{
+ try{
 
-      await document.fonts.ready;
+ await document.fonts.ready;
 
-      const canvas = await html2canvas($("sheet"),{
-        useCORS:true,
-        backgroundColor:"#ffffff",
-        scale:2
-      });
+ const canvas = await html2canvas($("sheet"),{
+ useCORS:true,
+ backgroundColor:"#ffffff",
+ scale:2
+ });
 
-      canvas.toBlob(async blob => {
+ canvas.toBlob(async blob => {
 
-        const titleName = selectedMenuType === "mittag" ? "Mittagstisch" : selectedMenuType === "wein" ? "Weinkarte" : "Empfehlungskarte";
+ const titleName = selectedMenuType === "mittag" ? "Mittagstisch" : selectedMenuType === "wein" ? "Weinkarte" : "Empfehlungskarte";
 
-        await saveFile(
-          blob,
-          titleName + "_" + stamp() + ".png"
-        );
+ await saveFile(
+ blob,
+ titleName + "_" + stamp() + ".png"
+ );
 
-        status("Immagine salvata!");
+ status("Immagine salvata!");
 
-      },"image/png");
+ },"image/png");
 
-    }catch(e){
+ }catch(e){
 
-      status("Errore: " + e.message,true);
-    }
-  };
+ status("Errore: " + e.message,true);
+ }
+ };
 
-  /* ESPORTAZIONE PDF */
+ /* ESPORTAZIONE PDF */
 
-  $("pdf").onclick = async () => {
+ $("pdf").onclick = async () => {
 
-    status("Generazione del PDF...");
+ status("Generazione del PDF...");
 
-    try{
+ try{
 
-      await document.fonts.ready;
+ await document.fonts.ready;
 
-      const {PDFDocument} = PDFLib;
-      const pdfDoc = await PDFDocument.create();
+ const {PDFDocument} = PDFLib;
+ const pdfDoc = await PDFDocument.create();
 
-      const a4Width = 595.28;
-      const a4Height = 841.89;
+ const a4Width = 595.28;
+ const a4Height = 841.89;
 
-      const SHEET_W = 500;
-      const SHEET_H = Math.round(SHEET_W * a4Height / a4Width);
+ const SHEET_W = 500;
+ const SHEET_H = Math.round(SHEET_W * a4Height / a4Width);
 
-      const isMittag = selectedMenuType === "mittag";
-      const isWein = selectedMenuType === "wein";
-      const titleText = isMittag ? "Mittagstisch" : (isWein ? "Weinkarte" : "Empfehlungskarte");
-      const subtitleText = isMittag ? "TAGESGERICHTE" : (isWein ? "VINI ITALIANI" : "");
-      const dayText = $("sheetDay").textContent;
+ const isMittag = selectedMenuType === "mittag";
+ const isWein = selectedMenuType === "wein";
+ const titleText = isMittag ? "Mittagstisch" : (isWein ? "Weinkarte" : "Empfehlungskarte");
+ const subtitleText = isMittag ? "TAGESGERICHTE" : (isWein ? "VINI ITALIANI" : "");
+ const dayText = $("sheetDay").textContent;
 
-      const elements = Array.from($("dishes").children);
+ const elements = Array.from($("dishes").children);
 
-      // Empfehlungskarte: sempre una sola pagina. Mittagstisch: divide solo se troppo lungo
-      let pagesContent = [[]];
+ // Empfehlungskarte: sempre una sola pagina. Mittagstisch: divide solo se troppo lungo
+ let pagesContent = [[]];
 
-      if(isMittag){
+ if(isMittag){
 
-        let idx = 0;
-        let h = 0;
+ let idx = 0;
+ let h = 0;
 
-        elements.forEach(el => {
+ elements.forEach(el => {
 
-          const elH = el.offsetHeight || 30;
+ const elH = el.offsetHeight || 30;
 
-          if(h + elH > 620 && pagesContent[idx].length > 0){
-            idx++;
-            pagesContent[idx] = [];
-            h = 0;
-          }
+ if(h + elH > 620 && pagesContent[idx].length > 0){
+ idx++;
+ pagesContent[idx] = [];
+ h = 0;
+ }
 
-          pagesContent[idx].push(el);
-          h += elH;
-        });
+ pagesContent[idx].push(el);
+ h += elH;
+ });
 
-      }else{
-        pagesContent = [elements];
-      }
+ }else{
+ pagesContent = [elements];
+ }
 
-      for(let p=0;p<pagesContent.length;p++){
+ for(let p=0;p<pagesContent.length;p++){
 
-        const tempContainer = document.createElement("div");
-        tempContainer.style.position = "absolute";
-        tempContainer.style.top = "-9999px";
-        tempContainer.style.left = "-9999px";
-        tempContainer.style.width = SHEET_W + "px";
-        document.body.appendChild(tempContainer);
+ const tempContainer = document.createElement("div");
+ tempContainer.style.position = "absolute";
+ tempContainer.style.top = "-9999px";
+ tempContainer.style.left = "-9999px";
+ tempContainer.style.width = SHEET_W + "px";
+ document.body.appendChild(tempContainer);
 
-        const cloneSheet = $("sheet").cloneNode(true);
-        cloneSheet.style.display = "flex";
-        cloneSheet.style.flexDirection = "column";
-        cloneSheet.style.width = SHEET_W + "px";
-        cloneSheet.style.maxWidth = "none";
-        cloneSheet.style.minHeight = SHEET_H + "px";
-        cloneSheet.style.height = "auto";
-        cloneSheet.style.margin = "0";
-        cloneSheet.style.borderRadius = "0";
-        cloneSheet.style.boxShadow = "none";
+ const cloneSheet = $("sheet").cloneNode(true);
+ cloneSheet.style.display = "flex";
+ cloneSheet.style.flexDirection = "column";
+ cloneSheet.style.width = SHEET_W + "px";
+ cloneSheet.style.maxWidth = "none";
+ cloneSheet.style.minHeight = SHEET_H + "px";
+ cloneSheet.style.height = "auto";
+ cloneSheet.style.margin = "0";
+ cloneSheet.style.borderRadius = "0";
+ cloneSheet.style.boxShadow = "none";
 
-        if(!isMittag){
+ if(!isMittag){
 
-          cloneSheet.classList.add("empf");
-          cloneSheet.classList.add("empf-pdf-compact");
-          if(isWein) cloneSheet.classList.add("wine-pdf");
+ cloneSheet.classList.add("empf");
+ cloneSheet.classList.add("empf-pdf-compact");
+ if(isWein) cloneSheet.classList.add("wine-pdf");
 
-          // via la casetta: resta solo la bandiera
-          const botImg = cloneSheet.querySelector("#sheetBotImg");
-          if(botImg) botImg.remove();
-        }
+ // via la casetta: resta solo la bandiera
+ const botImg = cloneSheet.querySelector("#sheetBotImg");
+ if(botImg) botImg.remove();
+ }
 
-        tempContainer.appendChild(cloneSheet);
+ tempContainer.appendChild(cloneSheet);
 
-        const innerClone = cloneSheet.querySelector("#sheetInner");
-        innerClone.style.transform = "none";
+ const innerClone = cloneSheet.querySelector("#sheetInner");
+ innerClone.style.transform = "none";
 
-        const dishesDiv = cloneSheet.querySelector("#dishes");
-        dishesDiv.innerHTML = "";
+ const dishesDiv = cloneSheet.querySelector("#dishes");
+ dishesDiv.innerHTML = "";
 
-        cloneSheet.querySelector("#sheetTitle").textContent = titleText;
-        cloneSheet.querySelector("#sheetSubtitle").textContent = subtitleText;
+ cloneSheet.querySelector("#sheetTitle").textContent = titleText;
+ cloneSheet.querySelector("#sheetSubtitle").textContent = subtitleText;
 
-        const dayEl = cloneSheet.querySelector("#sheetDay");
+ const dayEl = cloneSheet.querySelector("#sheetDay");
 
-        if(isMittag){
-          dayEl.style.display = "block";
-          dayEl.textContent = dayText;
-        }else{
-          dayEl.style.display = "none";
-        }
+ if(isMittag){
+ dayEl.style.display = "block";
+ dayEl.textContent = dayText;
+ }else{
+ dayEl.style.display = "none";
+ }
 
-        pagesContent[p].forEach(el => {
-          dishesDiv.appendChild(el.cloneNode(true));
-        });
+ pagesContent[p].forEach(el => {
+ dishesDiv.appendChild(el.cloneNode(true));
+ });
 
-        // Racchiudo il contenuto: così il margine di sicurezza non viene mai ridotto
-        const wrap = document.createElement("div");
-        while(innerClone.firstChild) wrap.appendChild(innerClone.firstChild);
-        innerClone.appendChild(wrap);
+ // Racchiudo il contenuto: così il margine di sicurezza non viene mai ridotto
+ const wrap = document.createElement("div");
+ while(innerClone.firstChild) wrap.appendChild(innerClone.firstChild);
+ innerClone.appendChild(wrap);
 
-        await new Promise(resolve => requestAnimationFrame(resolve));
+ await new Promise(resolve => requestAnimationFrame(resolve));
 
-        if(isWein){
-          const logo = cloneSheet.querySelector(".topband img");
-          if(logo && logo.decode) await logo.decode().catch(() => {});
-          cloneSheet.style.height = SHEET_H + "px";
-          innerClone.style.position = "relative";
-          wrap.style.display = "flow-root";
-          const css = getComputedStyle(innerClone);
-          const left = parseFloat(css.paddingLeft);
-          const top = parseFloat(css.paddingTop);
-          const width = innerClone.clientWidth - left - parseFloat(css.paddingRight);
-          const height = innerClone.clientHeight - top - parseFloat(css.paddingBottom) - 2;
-          wrap.style.position = "absolute";
-          wrap.style.left = left + "px";
-          wrap.style.top = top + "px";
-          const fits = scale => {
-            wrap.style.width = (width / scale) + "px";
-            return Math.max(wrap.scrollHeight, wrap.offsetHeight) * scale <= height;
-          };
-          let scale = 1;
-          if(!fits(1)){
-            let lo = 0.05;
-            let hi = 1;
-            if(!fits(lo)){
-              tempContainer.remove();
-              throw new Error("La carta vini è troppo lunga per una singola pagina A4.");
-            }
-            for(let i = 0; i < 16; i++){
-              const mid = (lo + hi) / 2;
-              if(fits(mid)) lo = mid;
-              else hi = mid;
-            }
-            scale = lo;
-          }
-          wrap.style.width = (width / scale) + "px";
-          wrap.style.transformOrigin = "top left";
-          wrap.style.transform = "scale(" + scale + ")";
+ if(isWein){
+ const logo = cloneSheet.querySelector(".topband img");
+ if(logo && logo.decode) await logo.decode().catch(() => {});
+ cloneSheet.style.height = SHEET_H + "px";
+ innerClone.style.position = "relative";
+ wrap.style.display = "flow-root";
+ const css = getComputedStyle(innerClone);
+ const left = parseFloat(css.paddingLeft);
+ const top = parseFloat(css.paddingTop);
+ const width = innerClone.clientWidth - left - parseFloat(css.paddingRight);
+ const height = innerClone.clientHeight - top - parseFloat(css.paddingBottom) - 2;
+ wrap.style.position = "absolute";
+ wrap.style.left = left + "px";
+ wrap.style.top = top + "px";
+ const fits = scale => {
+ wrap.style.width = (width / scale) + "px";
+ return Math.max(wrap.scrollHeight, wrap.offsetHeight) * scale <= height;
+ };
+ let scale = 1;
+ if(!fits(1)){
+ let lo = 0.05;
+ let hi = 1;
+ if(!fits(lo)){
+ tempContainer.remove();
+ throw new Error("La carta vini è troppo lunga per una singola pagina A4.");
+ }
+ for(let i = 0; i < 16; i++){
+ const mid = (lo + hi) / 2;
+ if(fits(mid)) lo = mid;
+ else hi = mid;
+ }
+ scale = lo;
+ }
+ wrap.style.width = (width / scale) + "px";
+ wrap.style.transformOrigin = "top left";
+ wrap.style.transform = "scale(" + scale + ")";
 
-        }else if(!isMittag){
+ }else if(!isMittag){
 
-          // EMPFEHLUNGSKARTE: il contenuto occupa tutto lo spazio tra la banda del logo
-          // e la bandiera, in larghezza e in altezza. Si ingrandisce se c'è spazio,
-          // si riduce solo se non ci sta. I 2 cm di margine restano fissi.
+ // EMPFEHLUNGSKARTE: il contenuto occupa tutto lo spazio tra la banda del logo
+ // e la bandiera, in larghezza e in altezza. Si ingrandisce se c'è spazio,
+ // si riduce solo se non ci sta. I 2 cm di margine restano fissi.
 
-          const topEl = cloneSheet.querySelector(".topband");
-          const botEl = cloneSheet.querySelector("#sheetBotBand");
-          const cs = getComputedStyle(innerClone);
+ const topEl = cloneSheet.querySelector(".topband");
+ const botEl = cloneSheet.querySelector("#sheetBotBand");
+ const cs = getComputedStyle(innerClone);
 
-          const avail = SHEET_H
-            - topEl.offsetHeight
-            - botEl.offsetHeight
-            - parseFloat(cs.paddingTop)
-            - parseFloat(cs.paddingBottom);
+ const avail = SHEET_H
+ - topEl.offsetHeight
+ - botEl.offsetHeight
+ - parseFloat(cs.paddingTop)
+ - parseFloat(cs.paddingBottom);
 
-          wrap.style.height = "auto";
+ wrap.style.height = "auto";
 
-          // altezza visiva del contenuto con fattore di scala sc (larghezza sempre piena)
-          const visualHeight = sc => {
-            wrap.style.width = (100 / sc) + "%";
-            return wrap.offsetHeight * sc;
-          };
+ // altezza visiva del contenuto con fattore di scala sc (larghezza sempre piena)
+ const visualHeight = sc => {
+ wrap.style.width = (100 / sc) + "%";
+ return wrap.offsetHeight * sc;
+ };
 
-          const MIN_SC = 0.4;
-          const MAX_SC = 2.2;
+ const MIN_SC = 0.4;
+ const MAX_SC = 2.2;
 
-          let best = MIN_SC;
+ let best = MIN_SC;
 
-          if(visualHeight(MAX_SC) <= avail){
+ if(visualHeight(MAX_SC) <= avail){
 
-            best = MAX_SC;
+ best = MAX_SC;
 
-          }else{
+ }else{
 
-            let lo = MIN_SC;
-            let hi = MAX_SC;
+ let lo = MIN_SC;
+ let hi = MAX_SC;
 
-            for(let k=0;k<14;k++){
+ for(let k=0;k<14;k++){
 
-              const mid = (lo + hi) / 2;
+ const mid = (lo + hi) / 2;
 
-              if(visualHeight(mid) <= avail){
-                best = mid;
-                lo = mid;
-              }else{
-                hi = mid;
-              }
-            }
-          }
+ if(visualHeight(mid) <= avail){
+ best = mid;
+ lo = mid;
+ }else{
+ hi = mid;
+ }
+ }
+ }
 
-          wrap.style.width = (100 / best) + "%";
-          wrap.style.height = avail + "px";
-          wrap.style.transformOrigin = "top left";
-          wrap.style.transform = "scale(" + best + ")";
+ wrap.style.width = (100 / best) + "%";
+ wrap.style.height = avail + "px";
+ wrap.style.transformOrigin = "top left";
+ wrap.style.transform = "scale(" + best + ")";
 
-        }else{
+ }else{
 
-          // MITTAGSTISCH: solo riduzione se il foglio è più alto di un A4
-          const over = cloneSheet.offsetHeight - SHEET_H;
+ // MITTAGSTISCH: solo riduzione se il foglio è più alto di un A4
+ const over = cloneSheet.offsetHeight - SHEET_H;
 
-          if(over > 0){
+ if(over > 0){
 
-            const wh = wrap.offsetHeight;
-            const target = wh - over;
+ const wh = wrap.offsetHeight;
+ const target = wh - over;
 
-            if(target > 50){
+ if(target > 50){
 
-              const sc = target / wh;
+ const sc = target / wh;
 
-              wrap.style.height = target + "px";
-              wrap.style.width = (100 / sc) + "%";
-              wrap.style.transformOrigin = "top left";
-              wrap.style.transform = "scale(" + sc + ")";
-            }
-          }
-        }
+ wrap.style.height = target + "px";
+ wrap.style.width = (100 / sc) + "%";
+ wrap.style.transformOrigin = "top left";
+ wrap.style.transform = "scale(" + sc + ")";
+ }
+ }
+ }
 
-        await new Promise(resolve => requestAnimationFrame(resolve));
+ await new Promise(resolve => requestAnimationFrame(resolve));
 
-        const canvas = await html2canvas(cloneSheet, {
-          useCORS: true,
-          backgroundColor: "#ffffff",
-          scale: 3
-        });
+ const canvas = await html2canvas(cloneSheet, {
+ useCORS: true,
+ backgroundColor: "#ffffff",
+ scale: 3
+ });
 
-        tempContainer.remove();
+ tempContainer.remove();
 
-        const imgData = canvas.toDataURL("image/png");
-        const page = pdfDoc.addPage([a4Width, a4Height]);
-        const pngImage = await pdfDoc.embedPng(imgData);
+ const imgData = canvas.toDataURL("image/png");
+ const page = pdfDoc.addPage([a4Width, a4Height]);
+ const pngImage = await pdfDoc.embedPng(imgData);
 
-        // Riempie tutta la larghezza; se per caso è più alto, si adatta in altezza
-        let finalWidth = a4Width;
-        let finalHeight = canvas.height * finalWidth / canvas.width;
+ // Riempie tutta la larghezza; se per caso è più alto, si adatta in altezza
+ let finalWidth = a4Width;
+ let finalHeight = canvas.height * finalWidth / canvas.width;
 
-        if(finalHeight > a4Height){
-          finalHeight = a4Height;
-          finalWidth = canvas.width * finalHeight / canvas.height;
-        }
+ if(finalHeight > a4Height){
+ finalHeight = a4Height;
+ finalWidth = canvas.width * finalHeight / canvas.height;
+ }
 
-        page.drawImage(pngImage, {
-          x: (a4Width - finalWidth) / 2,
-          y: (a4Height - finalHeight) / 2,
-          width: finalWidth,
-          height: finalHeight
-        });
-      }
+ page.drawImage(pngImage, {
+ x: (a4Width - finalWidth) / 2,
+ y: (a4Height - finalHeight) / 2,
+ width: finalWidth,
+ height: finalHeight
+ });
+ }
 
-      const pdfBytes = await pdfDoc.save();
+ const pdfBytes = await pdfDoc.save();
 
-      await saveFile(
-        new Blob([pdfBytes], {type: "application/pdf"}),
-        titleText + "_" + stamp() + ".pdf"
-      );
+ await saveFile(
+ new Blob([pdfBytes], {type: "application/pdf"}),
+ titleText + "_" + stamp() + ".pdf"
+ );
 
-      status("PDF salvato con successo!");
+ status("PDF salvato con successo!");
 
-    }catch(e){
+ }catch(e){
 
-      status("Errore: " + e.message, true);
-    }
-  };
+ status("Errore: " + e.message, true);
+ }
+ };
 
 }
 </script>
